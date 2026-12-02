@@ -48,7 +48,8 @@ certchain/
 
 ## Setup
 
-Requirements: Node.js 18+, Git, MetaMask (for issuer and admin actions).
+Requirements: Node.js 22 or newer recommended (Node 20 works with a Hardhat warning).
+Also required: Git, MetaMask (for issuer and admin actions).
 
 ```bash
 git clone https://github.com/<username>/certchain.git
@@ -61,23 +62,23 @@ cd frontend && npm install && cd ..
 
 ```bash
 # Terminal 1: local blockchain
-npx hardhat node
+npm run node
 
 # Terminal 2: deploy and seed demo data
-npx hardhat run scripts/deploy.ts --network localhost
-npx hardhat run scripts/seed.ts --network localhost
+npm run deploy:local
+npm run seed:local
 
 # Terminal 3: frontend
 cd frontend && npm run dev
 ```
 
-MetaMask: add the network `http://127.0.0.1:8545` (chain ID `31337`) and import the test accounts printed by `hardhat node` (account 0 = admin, 1 and 2 = issuers).
+MetaMask: add the network `http://127.0.0.1:8545` (chain ID `31337`) and import the test accounts printed by `npm run node` (account 0 = admin, 1 and 2 = issuers).
 
 ## Run the tests
 
 ```bash
-npx hardhat test
-npx hardhat coverage
+npm test
+npm run coverage
 ```
 
 ---
