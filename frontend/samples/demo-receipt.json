@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "serial": "CC-2026-00419",
+  "rawSerial": 419,
+  "docHash": "0x406f3e55466068f0a3a892d35247f0a249cfa6dfcbf05cb1fe0a151993215377",
+  "issuerAddress": "0xB410000000000000000000000000000000007C03",
+  "issuerName": "École nationale supérieure d'informatique (ESI)",
+  "credType": 1,
+  "title": "Hackathon national, 1ère place",
+  "issuedAt": 1779098400,
+  "issuedDate": "2026-05-18",
+  "expiresAt": 0,
+  "expiryDate": null,
+  "matricule": "202331048291",
+  "salt": "9f4a8c21e07b4d3e9a10b2c4d6e8f012",
+  "note": "Keep this receipt: you need the salt to look up your credentials."
+}

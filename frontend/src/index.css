@@ -1,0 +1,52 @@
+/* Bundled local fonts (no remote Google Fonts requests; supports EN + FR accents) */
+@import '@fontsource/amiri/latin-400.css';
+@import '@fontsource/amiri/latin-700.css';
+@import '@fontsource/amiri/latin-ext-400.css';
+@import '@fontsource/amiri/latin-ext-700.css';
+
+@import '@fontsource/cairo/latin-400.css';
+@import '@fontsource/cairo/latin-500.css';
+@import '@fontsource/cairo/latin-600.css';
+@import '@fontsource/cairo/latin-700.css';
+@import '@fontsource/cairo/latin-ext-400.css';
+@import '@fontsource/cairo/latin-ext-500.css';
+@import '@fontsource/cairo/latin-ext-600.css';
+@import '@fontsource/cairo/latin-ext-700.css';
+
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+@import '@fontsource/jetbrains-mono/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/latin-ext-500.css';
+@import '@fontsource/jetbrains-mono/latin-ext-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-preserve {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
