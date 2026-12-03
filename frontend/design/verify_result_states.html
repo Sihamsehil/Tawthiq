@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Result — CertChain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'valid': '#166534',
+        'on-valid': '#FFFFFF',
+        'valid-container': '#DCFCE7',
+        'on-valid-container': '#14532D',
+        'expired': '#92400E',
+        'on-expired': '#FFFFFF',
+        'expired-container': '#FEF3C7',
+        'on-expired-container': '#78350F',
+        'revoked': '#991B1B',
+        'on-revoked': '#FFFFFF',
+        'revoked-container': '#FEE2E2',
+        'on-revoked-container': '#7F1D1D',
+        'not-found': '#475569',
+        'on-not-found': '#FFFFFF',
+        'not-found-container': '#F1F5F9',
+        'on-not-found-container': '#334155',
+        'seal-gold': '#8C6D2E',
+        'on-seal-gold': '#FFFFFF',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#E2F1E8',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E7DB',
+        'light-on-secondary-container': '#1E2B24',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-on-surface': '#1A1C1A',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#E2F1E8',
+        'dark-secondary': '#B9CBBF',
+        'dark-on-secondary': '#25342C',
+        'dark-secondary-container': '#3D4D44',
+        'dark-on-secondary-container': '#D5E7DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282A29',
+        'dark-on-surface': '#E2E3E0',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Amiri"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1120px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#" class="flex items-center text-light-primary">
+          <span class="font-headline text-headline-md text-light-on-surface">CertChain</span>
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-gutter-xs">
+          <a href="#" aria-current="page" class="px-gutter-md py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Verify</a>
+          <a href="#" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span>Issue</span>
+            <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">account_balance_wallet</span>
+          </a>
+          <a href="#" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">My Credentials</a>
+          <a href="#" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span>Admin</span>
+            <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">account_balance_wallet</span>
+          </a>
+          <a href="#" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Activity</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+          <span>Public access</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1120px] w-full mx-auto px-gutter-xl py-section">
+    <div class="max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Verification Result</h1>
+        <div role="tablist" aria-label="Result states" class="inline-flex flex-wrap gap-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low p-1">
+          <button type="button" role="tab" aria-selected="true" onclick="setResultState(&#39;valid&#39;)" id="tab-valid" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">Valid</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setResultState(&#39;expired&#39;)" id="tab-expired" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-md">Expired</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setResultState(&#39;revoked&#39;)" id="tab-revoked" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-md">Revoked</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setResultState(&#39;not-found&#39;)" id="tab-not-found" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-md">Not found</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setResultState(&#39;serial&#39;)" id="tab-serial" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-md">Serial lookup</button>
+        </div>
+      </div>
+
+      <!-- STATE 1: VALID -->
+      <article id="panel-valid" class="relative rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm overflow-hidden">
+        <svg class="pointer-events-none absolute top-0 right-0 w-36 h-36 text-light-primary opacity-[0.04]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <polygon points="50,5 62,38 95,50 62,62 50,95 38,62 5,50 38,38" stroke="currentColor" stroke-width="1.5"></polygon>
+          <rect x="22" y="22" width="56" height="56" stroke="currentColor" stroke-width="1" transform="rotate(45 50 50)"></rect>
+        </svg>
+
+        <div role="region" aria-label="Verification status" class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded-DEFAULT bg-valid-container text-on-valid-container border border-valid mb-gutter-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[28px] text-valid shrink-0" aria-hidden="true">verified</span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-valid-container">This document is authentic</h2>
+              <p class="font-body text-body-md text-on-valid-container">The file fingerprint matches the public record with no alterations.</p>
+            </div>
+          </div>
+          <div class="px-gutter-md py-gutter-xs rounded-sm border-2 border-valid text-valid font-headline text-title-md font-bold">
+            VERIFIED RECORD
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issuing Institution</dt>
+            <dd class="font-body text-body-lg font-semibold text-light-on-surface">École nationale supérieure d&#39;informatique (ESI)</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Credential Type</dt>
+            <dd class="font-body text-body-lg text-light-on-surface">Award</dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="font-label text-label-md text-light-on-surface-variant">Public Title</dt>
+            <dd class="font-headline text-headline-md text-light-on-surface">Hackathon national, 1ère place</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issue Date</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-05-18</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Expiry Date</dt>
+            <dd class="font-body text-body-md text-light-on-surface">No expiry</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Serial Number</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">CC-2026-00419</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Document Fingerprint (SHA-256)</dt>
+            <dd class="flex items-center gap-gutter-xs">
+              <code class="font-mono text-mono-md text-light-on-surface tabular-nums">0x3fa9…c21e</code>
+              <button type="button" aria-label="Copy fingerprint" class="p-1 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              </button>
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- STATE 2: EXPIRED -->
+      <article id="panel-expired" class="hidden rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm">
+        <div role="region" aria-label="Verification status" class="flex items-start gap-gutter-md p-gutter-md rounded-DEFAULT bg-expired-container text-on-expired-container border border-expired mb-gutter-xl">
+          <span class="material-symbols-outlined text-[28px] text-expired shrink-0" aria-hidden="true">schedule</span>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-expired-container">Authentic, but expired on <span class="tabular-nums">2026-09-01</span></h2>
+            <p class="font-body text-body-md text-on-expired-container">Issued by the institution, though its validity period has ended.</p>
+          </div>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issuing Institution</dt>
+            <dd class="font-body text-body-lg font-semibold text-light-on-surface">Université d&#39;Alger 1</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Credential Type</dt>
+            <dd class="font-body text-body-lg text-light-on-surface">Internship</dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="font-label text-label-md text-light-on-surface-variant">Public Title</dt>
+            <dd class="font-headline text-headline-md text-light-on-surface">Embedded Systems Internship</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issue Date</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-03-01</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Expiry Date</dt>
+            <dd class="font-mono text-mono-md text-expired font-semibold tabular-nums">2026-09-01</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Serial Number</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">CC-2026-00184</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Document Fingerprint</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">0x8b14…90df</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- STATE 3: REVOKED -->
+      <article id="panel-revoked" class="hidden rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm">
+        <div role="region" aria-label="Verification status" class="flex items-start gap-gutter-md p-gutter-md rounded-DEFAULT bg-revoked-container text-on-revoked-container border border-revoked mb-gutter-xl">
+          <span class="material-symbols-outlined text-[28px] text-revoked shrink-0" aria-hidden="true">cancel</span>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-revoked-container">This credential was revoked on <span class="tabular-nums">2026-11-12</span></h2>
+            <p class="font-body text-body-md text-on-revoked-container">The issuing institution withdrew this record.</p>
+          </div>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issuing Institution</dt>
+            <dd class="font-body text-body-lg font-semibold text-light-on-surface">USTHB</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Revoke Date</dt>
+            <dd class="font-mono text-mono-md text-revoked font-semibold tabular-nums">2026-11-12</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Serial Number</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">CC-2026-00302</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Document Fingerprint</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">0x19d2…a74c</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- STATE 4: NOT FOUND -->
+      <article id="panel-not-found" class="hidden rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm">
+        <div role="region" aria-label="Verification status" class="flex items-start gap-gutter-md p-gutter-md rounded-DEFAULT bg-not-found-container text-on-not-found-container border border-not-found mb-gutter-lg">
+          <span class="material-symbols-outlined text-[28px] text-not-found shrink-0" aria-hidden="true">help_outline</span>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-not-found-container">No record matches this file</h2>
+            <p class="font-body text-body-md text-on-not-found-container">No matching fingerprint was found on the public registry.</p>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          The file was altered, re-saved, or never issued by an authorized institution.
+        </p>
+      </article>
+
+      <!-- STATE 5: SERIAL-ONLY LOOKUP -->
+      <article id="panel-serial" class="hidden rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm">
+        <div role="region" aria-label="Serial lookup notice" class="flex items-start gap-gutter-md p-gutter-md rounded-DEFAULT bg-expired-container text-on-expired-container border border-expired mb-gutter-lg">
+          <span class="material-symbols-outlined text-[24px] text-expired shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-md text-on-expired-container font-semibold">
+            This confirms a record exists. To prove a document is genuine, upload the PDF.
+          </p>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Issuing Institution</dt>
+            <dd class="font-body text-body-lg font-semibold text-light-on-surface">Université d&#39;Alger 1</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant">Serial Number</dt>
+            <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">CC-2026-00419</dd>
+          </div>
+        </dl>
+      </article>
+
+      <div class="flex justify-start">
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          <span>Check another file</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+    <div class="max-w-[1120px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="#" class="font-body text-body-md text-light-primary hover:underline">How it works</a>
+      <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+        <span class="w-2 h-2 rounded-full bg-valid" aria-hidden="true"></span>
+        <span>Local demo network</span>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function setResultState(state) {
+      ['valid', 'expired', 'revoked', 'not-found', 'serial'].forEach(s => {
+        document.getElementById('panel-' + s).classList.toggle('hidden', s !== state);
+        const tab = document.getElementById('tab-' + s);
+        const active = s === state;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.className = active
+          ? 'px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md'
+          : 'px-gutter-sm py-1 rounded-sm text-light-on-surface-variant font-label text-label-md';
+      });
+    }
+  </script>
+
+
+</body></html>

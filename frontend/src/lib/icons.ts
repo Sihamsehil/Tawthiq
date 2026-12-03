@@ -1,0 +1,66 @@
+import {
+  BadgeCheck,
+  Ban,
+  Check,
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  CirclePlus,
+  CircleX,
+  Clock,
+  Copy,
+  Download,
+  FilePenLine,
+  FileText,
+  FileUp,
+  Globe,
+  Info,
+  Languages,
+  LoaderCircle,
+  Lock,
+  Printer,
+  ReceiptText,
+  RotateCcw,
+  ShieldAlert,
+  ShieldCheck,
+  TriangleAlert,
+  Wallet,
+  X,
+} from 'lucide-react';
+
+/**
+ * Centralized, TypeScript-verified mapping from the design's Material Symbols
+ * icon names to lucide-react v0.475.0 components for 100% offline rendering.
+ */
+export const ICONS = {
+  add_circle: CirclePlus,
+  block: Ban,
+  check_circle: CircleCheck,
+  schedule: Clock,
+  cancel: CircleX,
+  help_outline: CircleHelp,
+  upload_file: FileUp,
+  lock: Lock,
+  content_copy: Copy,
+  print: Printer,
+  download: Download,
+  receipt_long: ReceiptText,
+  account_balance_wallet: Wallet,
+  public: Globe,
+  admin_panel_settings: ShieldAlert,
+  progress_activity: LoaderCircle,
+  error: CircleAlert,
+  info: Info,
+  refresh: RotateCcw,
+  edit_document: FilePenLine,
+  close: X,
+  description: FileText,
+  verified: BadgeCheck,
+  // Additional UI helpers
+  admin_badge: ShieldCheck,
+  copied_check: Check,
+  languages: Languages,
+  warning: TriangleAlert,
+} as const;
+
+export type DesignIconName = keyof typeof ICONS;
