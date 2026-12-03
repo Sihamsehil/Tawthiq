@@ -1,11 +1,13 @@
-import { getAddress } from 'ethers';
+import { Contract, getAddress, ZeroAddress } from 'ethers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CREDENTIAL_REGISTRY_ABI } from '../../abi/CredentialRegistry';
 import {
   connectWallet,
   createRegistryClient,
   Eip1193Provider,
   getChainConfig,
   isWrongNetwork,
+  loadDeployment,
   RealRegistryClient,
   subscribeWalletEvents,
   switchNetwork,
@@ -107,5 +109,20 @@ describe('lib/chain', () => {
 
     unsubscribe();
     expect(removeListener).toHaveBeenCalledTimes(2);
+  });
+
+  it('loads deployment info from root deployments/localhost.json', () => {
+    const deployment = loadDeployment();
+    expect(deployment).not.toBeNull();
+    expect(deployment?.chainId).toBe(31337);
+    expect(deployment?.registry).toMatch(/^0x[0-9a-fA-F]{40}$/);
+  });
+
+  it('exports a valid compiled CredentialRegistry ABI array', () => {
+    expect(Array.isArray(CREDENTIAL_REGISTRY_ABI)).toBe(true);
+    expect(CREDENTIAL_REGISTRY_ABI.length).toBeGreaterThan(10);
+    const contract = new Contract(ZeroAddress, CREDENTIAL_REGISTRY_ABI);
+    expect(contract.interface.getFunction('verify')).not.toBeNull();
+    expect(contract.interface.getFunction('issuerNames')).not.toBeNull();
   });
 });

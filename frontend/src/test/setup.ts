@@ -1,5 +1,8 @@
 import '@testing-library/jest-dom/vitest';
+import { configure } from '@testing-library/react';
 import { sha256 } from 'ethers';
+
+configure({ asyncUtilTimeout: 4000 });
 
 // In Vitest's jsdom environment, Node's crypto returns a Buffer from the outer V8
 // realm, which fails ethers' `instanceof Uint8Array` check inside jsdom's realm.

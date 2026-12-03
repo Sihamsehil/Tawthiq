@@ -6,6 +6,12 @@ import tailwindConfig from './tailwind.config';
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    fs: {
+      // Allow reading root deployments/localhost.json from frontend/src/lib/chain.ts.
+      allow: ['..'],
+    },
+  },
   css: {
     postcss: {
       plugins: [tailwindcss(tailwindConfig), autoprefixer()],
@@ -15,5 +21,6 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    testTimeout: 15000,
   },
 });

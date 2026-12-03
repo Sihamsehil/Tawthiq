@@ -68,6 +68,11 @@ describe('lib/errors', () => {
       ['ArrayLengthMismatch', 'ARRAY_LENGTH_MISMATCH'],
       ['ZeroAddress', 'ZERO_ADDRESS'],
       ['EmptyIssuerName', 'EMPTY_ISSUER_NAME'],
+      ['EmptyName', 'EMPTY_ISSUER_NAME'],
+      ['DuplicateHash', 'DUPLICATE_CREDENTIAL'],
+      ['InvalidType', 'INVALID_CRED_TYPE'],
+      ['NotAuthorizedToRevoke', 'NOT_ORIGINAL_ISSUER'],
+      ['LengthMismatch', 'ARRAY_LENGTH_MISMATCH'],
       ['IssuerNotFound', 'ISSUER_NOT_FOUND'],
     ];
 

@@ -47,7 +47,7 @@ async function main() {
       docHash: validPdfHash,
       credType: 0, // course
       expiresAt: 0,
-      holderRef: h("holder-demo-1"),
+      holderRef: h("202331048291:9f4a8c21e07b4d3e9a10b2c4d6e8f012"),
       title: "Licence en Informatique",
       issuer: issuer1,
       revokeReason: null as string | null,

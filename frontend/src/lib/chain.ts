@@ -54,7 +54,7 @@ export interface Eip1193Provider {
 }
 
 // Raw import via Vite glob avoids build failure while deployments/localhost.json is 0 bytes.
-const RAW_DEPLOYMENTS = import.meta.glob('../../deployments/localhost.json', {
+const RAW_DEPLOYMENTS = import.meta.glob('../../../deployments/localhost.json', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -248,7 +248,7 @@ export function subscribeWalletEvents(handlers: WalletEventHandlers): () => void
 }
 
 interface RawTupleCredential {
-  docHash: string;
+  docHash?: string;
   serial: bigint | number;
   issuer: string;
   credType: bigint | number;
@@ -259,7 +259,10 @@ interface RawTupleCredential {
   holderRef: string;
 }
 
-function mapVerifyTuple(raw: [bigint | number, RawTupleCredential, string]): VerifyResult {
+function mapVerifyTuple(
+  raw: [bigint | number, RawTupleCredential, string],
+  fallbackDocHash = ZeroHash
+): VerifyResult {
   const statusNum = Number(raw[0]) as CredentialStatus;
   if (statusNum === CredentialStatus.NotFound) {
     return { status: CredentialStatus.NotFound, credential: null, issuerName: '' };
@@ -267,7 +270,7 @@ function mapVerifyTuple(raw: [bigint | number, RawTupleCredential, string]): Ver
 
   const cred = raw[1];
   const record: CredentialRecord = {
-    docHash: String(cred.docHash).toLowerCase(),
+    docHash: String(cred.docHash ?? fallbackDocHash).toLowerCase(),
     serial: Number(cred.serial),
     issuer: getAddress(String(cred.issuer)),
     credType: Number(cred.credType) as CredentialType,
@@ -348,7 +351,7 @@ export class RealRegistryClient implements RegistryClient {
   async getIssuerName(address: string): Promise<string> {
     if (!isAddress(address)) return '';
     const contract = this.getReadContract();
-    return String(await contract.issuerName(getAddress(address)));
+    return String(await contract.issuerNames(getAddress(address)));
   }
 
   async verify(docHash: string): Promise<VerifyResult> {
@@ -358,7 +361,7 @@ export class RealRegistryClient implements RegistryClient {
       RawTupleCredential,
       string,
     ];
-    return mapVerifyTuple(raw);
+    return mapVerifyTuple(raw, docHash);
   }
 
   async verifyBySerial(serial: number): Promise<VerifyResult> {
@@ -368,7 +371,17 @@ export class RealRegistryClient implements RegistryClient {
       RawTupleCredential,
       string,
     ];
-    return mapVerifyTuple(raw);
+    const result = mapVerifyTuple(raw);
+    if (result.credential && result.credential.docHash === ZeroHash) {
+      const issuedLogs = await contract.queryFilter(
+        contract.filters.CredentialIssued(null, serial)
+      );
+      const firstLog = issuedLogs.find(isEventLog);
+      if (firstLog) {
+        result.credential.docHash = String(firstLog.args[0]).toLowerCase();
+      }
+    }
+    return result;
   }
 
   async getByHolderRef(ref: string): Promise<string[]> {
