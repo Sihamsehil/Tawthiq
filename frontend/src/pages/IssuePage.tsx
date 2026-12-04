@@ -1202,7 +1202,7 @@ export function IssuePage() {
             <button
               type="button"
               onClick={() =>
-                downloadReceiptsJson(batchReceipts, 'certchain-batch-receipts.json')
+                downloadReceiptsJson(batchReceipts, 'tawthiq-batch-receipts.json')
               }
               className="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
             >

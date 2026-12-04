@@ -1,4 +1,4 @@
-# CertChain Frontend UI Inventory & Design Comparison
+# Tawthiq Frontend UI Inventory & Design Comparison
 
 This document is a complete read-only inventory of the current React frontend in `frontend/src/` (`App.tsx`, `components/`, `pages/`, `i18n/en.ts`, `context/ChainContext.tsx`) compared against the six HTML design files in `frontend/design/`.
 
@@ -11,7 +11,7 @@ Navigation and global chrome are rendered by `AppShell` (`frontend/src/component
 ### Global Chrome Order (Top to Bottom on Every Page)
 1. **Top Header (`<header>`, `AppShell.tsx:69-177`)**: `no-print bg-light-surface-container-lowest border-b border-light-outline-variant`
    - Inner wrapper: `max-w-[1120px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md`
-   - Left block: `flex flex-wrap items-center gap-gutter-lg` containing the brand link `"CertChain"` (`NavLink` to `/verify`, `font-headline text-headline-md text-light-on-surface`) and `<nav aria-label="Main navigation" className="flex flex-wrap items-center gap-gutter-xs">`.
+   - Left block: `flex flex-wrap items-center gap-gutter-lg` containing the brand link `"Tawthiq"` (`NavLink` to `/verify`, `font-headline text-headline-md text-light-on-surface`) and `<nav aria-label="Main navigation" className="flex flex-wrap items-center gap-gutter-xs">`.
    - Right block: `flex flex-wrap items-center gap-gutter-sm` containing Role Badge + Wallet Control + Language Switcher.
 2. **Wrong Network Banner (`<WrongNetworkBanner />`, `WrongNetworkBanner.tsx:31-58`)**: Rendered directly below `<header>` ONLY when `!isMock && wrongNetwork` (`chainId !== expectedChainId` with a connected real wallet).
    - Outer: `no-print border-b border-expired bg-expired-container text-on-expired-container`
@@ -232,7 +232,7 @@ Page container: `max-w-2xl mx-auto flex flex-col gap-gutter-lg` (`672px` centere
 Available to all roles (`Visitor`, `Issuer`, `Admin`) from footer `"How it works"` button (`AppShell.tsx:189-207`, `HowItWorksModal.tsx:12-36`, `ConfirmModal.tsx:105-159`).
 - Backdrop: `no-print fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/40 p-gutter-md`
 - Dialog Card (`max-w-md w-full rounded-DEFAULT border p-gutter-lg flex flex-col gap-gutter-md`):
-  1. Header: `<h3>` `"How CertChain works"` + Close `X` button
+  1. Header: `<h3>` `"How Tawthiq works"` + Close `X` button
   2. Body (`flex flex-col gap-gutter-md`): intro paragraph + `<ol className="flex flex-col gap-gutter-sm">` of 4 step cards (`p-gutter-md rounded-sm border bg-light-surface-container-low`): `"1. Local SHA-256 fingerprinting"`, `"2. Privacy by design"`, `"3. Wallet-free verification"`, `"4. What is public & on-chain security"`
   3. Footer (`flex justify-end`): `"Close"` button.
 

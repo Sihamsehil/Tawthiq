@@ -22,7 +22,7 @@ describe('App shell & routing smoke test', () => {
     expect(
       screen.getByRole('heading', { name: /verify a certificate independently/i })
     ).toBeInTheDocument();
-    expect(screen.getByText('CertChain')).toBeInTheDocument();
+    expect(screen.getByText('Tawthiq')).toBeInTheDocument();
     expect(screen.getByText('Local demo network')).toBeInTheDocument();
   });
 

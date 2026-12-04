@@ -236,7 +236,7 @@ export function ReceiptCard({ receipt }: ReceiptCardProps) {
         <button
           type="button"
           onClick={() =>
-            downloadReceiptsJson(receipt, `certchain-receipt-${receipt.serial}.json`)
+            downloadReceiptsJson(receipt, `tawthiq-receipt-${receipt.serial}.json`)
           }
           className="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
         >

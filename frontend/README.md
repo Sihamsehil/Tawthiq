@@ -1,6 +1,6 @@
-# CertChain Frontend
+# Tawthiq Frontend
 
-React + Vite + strict TypeScript frontend for **CertChain** (academic credential anchoring and independent verification), supporting **English** and **French** with 100% offline bundled fonts (`@fontsource/amiri`, `@fontsource/cairo`, `@fontsource/jetbrains-mono`) and icons (`lucide-react`).
+React + Vite + strict TypeScript frontend for **Tawthiq** (academic credential anchoring and independent verification), supporting **English** and **French** with 100% offline bundled fonts (`@fontsource/amiri`, `@fontsource/cairo`, `@fontsource/jetbrains-mono`) and icons (`lucide-react`).
 
 ---
 
@@ -82,7 +82,7 @@ Open `http://localhost:5173`.
 ## 5. MetaMask Setup
 
 1. **Add the local network** (or click **`Switch network`** in the top warning banner when connected):
-   - **Network name:** `CertChain Local (Hardhat)`
+   - **Network name:** `Tawthiq Local (Hardhat)`
    - **RPC URL:** `http://127.0.0.1:8545`
    - **Chain ID:** `31337`
    - **Currency symbol:** `ETH`

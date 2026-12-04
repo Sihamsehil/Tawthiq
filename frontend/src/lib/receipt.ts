@@ -89,7 +89,7 @@ function validateKnownReceiptFields(obj: Record<string, unknown>): void {
 }
 
 /**
- * Parses and validates a saved CertChain receipt JSON string locally.
+ * Parses and validates a saved Tawthiq receipt JSON string locally.
  * Validates structure of known fields, ignores unknown fields, and extracts
  * trimmed matricule + normalized 32-hex salt.
  */

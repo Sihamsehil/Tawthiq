@@ -24,10 +24,10 @@ describe('lib/hash', () => {
   });
 
   it('changes the hash completely when a single letter changes', async () => {
-    const original = new File(['CertChain Diploma A'], 'diploma.pdf', {
+    const original = new File(['Tawthiq Diploma A'], 'diploma.pdf', {
       type: 'application/pdf',
     });
-    const tampered = new File(['CertChain Diploma B'], 'diploma.pdf', {
+    const tampered = new File(['Tawthiq Diploma B'], 'diploma.pdf', {
       type: 'application/pdf',
     });
 

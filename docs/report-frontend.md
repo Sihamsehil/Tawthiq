@@ -1,4 +1,4 @@
-# CertChain — Frontend Report Sections (Draft)
+# Tawthiq — Frontend Report Sections (Draft)
 
 > **Scope:** Drafts for Sections 1, 2, 3, and 8 plus frontend limitations and pending dependencies for Course Project 8 (*Blockchain-based Credential Verification*). Markers **`[TO VERIFY]`** highlight external academic citations to look up or smart-contract details awaiting confirmation from **Person A** (`branch: chain`).
 
@@ -8,7 +8,7 @@
 
 Academic diplomas, course completion certificates, competition awards, and internship validations are commonly issued as PDF files or paper printouts. Once shared with an employer or admissions office, those documents are easy to alter with standard editing tools, forcing verifiers to phone or email the issuing university’s pedagogy office for manual confirmation. That verification loop is slow, error-prone, and scales poorly during hiring or enrollment peaks.
 
-**CertChain** addresses this problem for real actors such as a university registrar or **ENSIA’s pedagogy office** issuing official certificates, awards, internship attestations, and project validations. Instead of uploading sensitive student files onto a shared server, the issuer registers a compact cryptographic fingerprint (`SHA-256`) and minimal public metadata on an Ethereum registry, letting anyone verify a PDF independently in seconds without contacting the school. Demo scenarios use illustrative Algerian higher-education institutions (e.g., Université d'Alger 1, USTHB, ESI, Université d'Oran 1 `[TO VERIFY illustrative scope in final presentation]`).
+**Tawthiq** addresses this problem for real actors such as a university registrar or **ENSIA’s pedagogy office** issuing official certificates, awards, internship attestations, and project validations. Instead of uploading sensitive student files onto a shared server, the issuer registers a compact cryptographic fingerprint (`SHA-256`) and minimal public metadata on an Ethereum registry, letting anyone verify a PDF independently in seconds without contacting the school. Demo scenarios use illustrative Algerian higher-education institutions (e.g., Université d'Alger 1, USTHB, ESI, Université d'Oran 1 `[TO VERIFY illustrative scope in final presentation]`).
 
 Privacy is treated as a core design constraint from the start: **full PDFs, student names, grades, and personal identifiers never leave the user’s device**. Only non-personal labels, cryptographic hashes, issuer identifiers, and lifecycle timestamps appear on the public registry.
 
@@ -28,7 +28,7 @@ Following Blockcerts-style systems and prior Ethereum certificate work, we ancho
 
 ## 3. Architecture
 
-The CertChain frontend is built as an **offline-first Single Page Application** in React, strict TypeScript, Vite, and Tailwind CSS v3. All fonts (`Amiri`, `Cairo`, `JetBrains Mono`) and vector icons (`lucide-react`) are bundled directly into the build so no asset request leaves `localhost`.
+The Tawthiq frontend is built as an **offline-first Single Page Application** in React, strict TypeScript, Vite, and Tailwind CSS v3. All fonts (`Amiri`, `Cairo`, `JetBrains Mono`) and vector icons (`lucide-react`) are bundled directly into the build so no asset request leaves `localhost`.
 
 ### Dual Provider Pattern & Execution Layers
 

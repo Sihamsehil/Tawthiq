@@ -1,5 +1,5 @@
 
-# CertChain
+# Tawthiq
 
 Blockchain-based academic credential verification. An issuer (university, competition organizer, company) registers the **SHA-256 hash** of a credential PDF on a local Ethereum network, and anyone can later verify the file by themselves, without contacting the issuer.
 

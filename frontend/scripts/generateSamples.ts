@@ -12,9 +12,9 @@ interface SamplePdfSpec {
 
 async function buildSamplePdf(spec: SamplePdfSpec): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
-  pdfDoc.setTitle('CertChain Credential CC-2026-00419');
+  pdfDoc.setTitle('Tawthiq Credential CC-2026-00419');
   pdfDoc.setAuthor("Ecole nationale superieure d'informatique (ESI)");
-  pdfDoc.setCreator('CertChain Sample Generator');
+  pdfDoc.setCreator('Tawthiq Sample Generator');
   pdfDoc.setProducer(spec.producer);
   pdfDoc.setCreationDate(new Date('2026-05-18T10:00:00.000Z'));
   pdfDoc.setModificationDate(spec.modDate);
@@ -23,7 +23,7 @@ async function buildSamplePdf(spec: SamplePdfSpec): Promise<Uint8Array> {
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-  page.drawText('CERTCHAIN — ACADEMIC CREDENTIAL', {
+  page.drawText('TAWTHIQ — ACADEMIC CREDENTIAL', {
     x: 56,
     y: 760,
     size: 20,
@@ -63,21 +63,21 @@ async function main() {
 
   const validBytes = await buildSamplePdf({
     titleText: 'Hackathon national, 1ère place',
-    producer: 'CertChain PDF Producer v1',
+    producer: 'Tawthiq PDF Producer v1',
     modDate: new Date('2026-05-18T10:00:00.000Z'),
   });
 
   // Exactly one visible letter changed ("place" -> "plaze"), same character length
   const tamperedBytes = await buildSamplePdf({
     titleText: 'Hackathon national, 1ère plaze',
-    producer: 'CertChain PDF Producer v1',
+    producer: 'Tawthiq PDF Producer v1',
     modDate: new Date('2026-05-18T10:00:00.000Z'),
   });
 
   // Identical visible text, different metadata (re-saved copy)
   const resavedBytes = await buildSamplePdf({
     titleText: 'Hackathon national, 1ère place',
-    producer: 'CertChain PDF Re-saver v2',
+    producer: 'Tawthiq PDF Re-saver v2',
     modDate: new Date('2026-12-02T10:00:00.000Z'),
   });
 

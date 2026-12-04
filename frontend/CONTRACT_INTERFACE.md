@@ -1,4 +1,4 @@
-# CertChain — Final Frontend / Smart Contract Interface Specification
+# Tawthiq — Final Frontend / Smart Contract Interface Specification
 
 This document lists **every** contract address assumption, role constant, enum/constant, function signature, struct/tuple return shape, event signature with indexed arguments, and custom error name expected by the frontend (`branch: frontend`).
 

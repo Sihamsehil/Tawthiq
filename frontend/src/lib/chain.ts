@@ -190,7 +190,7 @@ export async function switchNetwork(
       params: [
         {
           chainId: chainIdHex,
-          chainName: 'CertChain Local (Hardhat)',
+          chainName: 'Tawthiq Local (Hardhat)',
           rpcUrls: [rpcUrl],
           nativeCurrency: {
             name: 'Ether',

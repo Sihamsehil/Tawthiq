@@ -166,8 +166,8 @@ describe('Role gating, i18n, and shared components (Phase 5)', () => {
     await user.keyboard('{Enter}');
 
     expect(document.documentElement.lang).toBe('fr');
-    expect(document.title).toBe('CertChain — Vérification de certificats');
-    expect(window.localStorage.getItem('certchain.lang')).toBe('fr');
+    expect(document.title).toBe('Tawthiq — Vérification de certificats');
+    expect(window.localStorage.getItem('tawthiq.lang')).toBe('fr');
     expect(
       screen.getByRole('heading', { name: 'Vérifier un certificat en toute autonomie' })
     ).toBeInTheDocument();
@@ -206,7 +206,7 @@ describe('Role gating, i18n, and shared components (Phase 5)', () => {
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText('How CertChain works')).toBeInTheDocument();
+    expect(within(dialog).getByText('How Tawthiq works')).toBeInTheDocument();
 
     // Initial focus goes to footer Close button (never Close X), Tab wraps cleanly inside modal
     const buttons = within(dialog).getAllByRole('button');

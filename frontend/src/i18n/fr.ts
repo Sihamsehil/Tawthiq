@@ -56,8 +56,8 @@ export const fr: Translations = {
     revokeReasonTooLong: 'Trop long : utilisez 120 caractères ou moins.',
   },
   common: {
-    brandName: 'CertChain',
-    pageTitle: 'CertChain — Vérification de certificats',
+    brandName: 'Tawthiq',
+    pageTitle: 'Tawthiq — Vérification de certificats',
     howItWorks: 'Comment ça fonctionne',
     localDemoNetwork: 'Réseau de démo local',
     close: 'Fermer',
@@ -148,7 +148,7 @@ export const fr: Translations = {
     errorTooLarge: 'Veuillez sélectionner un fichier PDF de moins de 10 Mo.',
   },
   howItWorks: {
-    title: 'Comment fonctionne CertChain',
+    title: 'Comment fonctionne Tawthiq',
     intro:
       'Vérification indépendante de certificats sur un registre Ethereum local, sans exposer de données personnelles.',
     steps: [
@@ -247,7 +247,7 @@ export const fr: Translations = {
     fileErrors: {
       invalidJson: 'Veuillez sélectionner un fichier reçu JSON valide (.json).',
       tooLarge: 'Le fichier reçu sélectionné est trop volumineux.',
-      invalidStructure: 'Ce fichier n’est pas un reçu CertChain JSON valide.',
+      invalidStructure: 'Ce fichier n’est pas un reçu Tawthiq JSON valide.',
       missingStudentRef:
         'Ce reçu ne contient pas de matricule étudiant ni de sel.',
       invalidSalt:
@@ -359,7 +359,7 @@ export const fr: Translations = {
   holder: {
     uploadHeading: 'Importer mon fichier reçu (.json)',
     uploadButton: 'Importer mon fichier reçu (.json)',
-    uploadHint: 'Lit votre matricule et votre sel depuis un reçu CertChain enregistré.',
+    uploadHint: 'Lit votre matricule et votre sel depuis un reçu Tawthiq enregistré.',
     uploadPrivacyNote:
       'Aucun fichier n’est envoyé en ligne. Votre reçu est lu localement sur votre appareil.',
     receiptLoadedNotice: 'Reçu lu localement — certificats correspondants affichés ci-dessous.',

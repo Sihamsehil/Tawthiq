@@ -1,4 +1,4 @@
-# CertChain — Notes d'implémentation React & CSS
+# Tawthiq — Notes d'implémentation React & CSS
 
 Ce document résume les points techniques qui demandent une attention particulière pour une équipe de deux étudiant(e)s en React + CSS/Tailwind sur deux jours.
 

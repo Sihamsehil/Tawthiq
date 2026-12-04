@@ -411,8 +411,8 @@ export const en: Translations = {
     revokeReasonTooLong: 'Too long: use 120 characters or fewer.',
   },
   common: {
-    brandName: 'CertChain',
-    pageTitle: 'CertChain — Credential Verification',
+    brandName: 'Tawthiq',
+    pageTitle: 'Tawthiq — Credential Verification',
     howItWorks: 'How it works',
     localDemoNetwork: 'Local demo network',
     close: 'Close',
@@ -501,7 +501,7 @@ export const en: Translations = {
     errorTooLarge: 'Please select a PDF file under 10 MB.',
   },
   howItWorks: {
-    title: 'How CertChain works',
+    title: 'How Tawthiq works',
     intro:
       'Independent certificate verification on a local Ethereum registry without exposing personal student documents.',
     steps: [
@@ -593,7 +593,7 @@ export const en: Translations = {
     fileErrors: {
       invalidJson: 'Please select a valid JSON receipt file (.json).',
       tooLarge: 'The selected receipt file is too large.',
-      invalidStructure: 'This file is not a valid CertChain receipt JSON structure.',
+      invalidStructure: 'This file is not a valid Tawthiq receipt JSON structure.',
       missingStudentRef:
         'This receipt does not contain a student matricule and salt.',
       invalidSalt:
@@ -703,7 +703,7 @@ export const en: Translations = {
   holder: {
     uploadHeading: 'Upload my receipt file (.json)',
     uploadButton: 'Upload my receipt file (.json)',
-    uploadHint: 'Reads your matricule and salt from a saved CertChain receipt.',
+    uploadHint: 'Reads your matricule and salt from a saved Tawthiq receipt.',
     uploadPrivacyNote:
       'Nothing is uploaded anywhere. Your receipt file is read locally on your device.',
     receiptLoadedNotice: 'Receipt read locally — matching credentials shown below.',

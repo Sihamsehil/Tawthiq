@@ -11,7 +11,7 @@ import { SupportedLang } from '../lib/errors';
 import { en, Translations } from './en';
 import { fr } from './fr';
 
-const STORAGE_KEY = 'certchain.lang';
+const STORAGE_KEY = 'tawthiq.lang';
 
 const DICTIONARIES: Record<SupportedLang, Translations> = {
   en,
