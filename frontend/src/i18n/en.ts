@@ -183,6 +183,19 @@ export interface Translations {
     rpcErrorTitle: string;
     tryAgain: string;
     disabledLookupHint: string;
+    qr: {
+      heading: string;
+      hint: string;
+      uploadImage: string;
+      scanCamera: string;
+      stopCamera: string;
+      cameraPrompt: string;
+      invalidImage: string;
+      noQrFound: string;
+      unsupportedPayload: string;
+      cameraUnavailable: string;
+      cameraDenied: string;
+    };
   };
   receipt: {
     registeredLabel: string;
@@ -193,6 +206,11 @@ export interface Translations {
     salt: string;
     copySalt: string;
     keepSaltWarning: string;
+    qrHeading: string;
+    qrHint: string;
+    qrImageAlt: string;
+    downloadQr: string;
+    openVerifyLink: string;
     fileErrors: {
       invalidJson: string;
       tooLarge: string;
@@ -580,6 +598,19 @@ export const en: Translations = {
     rpcErrorTitle: 'Unable to reach the registry',
     tryAgain: 'Try again',
     disabledLookupHint: 'Enter a valid serial number or digits above to look up a record.',
+    qr: {
+      heading: 'Verify via QR code (optional)',
+      hint: 'Upload a QR image from a receipt or scan it with your camera.',
+      uploadImage: 'Upload QR image',
+      scanCamera: 'Scan with camera',
+      stopCamera: 'Stop camera',
+      cameraPrompt: 'Point your camera at a Tawthiq verification QR code.',
+      invalidImage: 'Please choose a valid image file (.png, .jpg, .svg).',
+      noQrFound: 'No readable QR code was found in that image.',
+      unsupportedPayload: 'This QR code does not contain a valid Tawthiq serial or hash.',
+      cameraUnavailable: 'Camera scanning is not available in this browser.',
+      cameraDenied: 'Could not access the camera. Check browser permissions or upload an image.',
+    },
   },
   receipt: {
     registeredLabel: 'Credential registered',
@@ -590,6 +621,11 @@ export const en: Translations = {
     salt: 'Salt (off-chain)',
     copySalt: 'Copy salt',
     keepSaltWarning: 'Keep this receipt: you need the salt to look up your credentials.',
+    qrHeading: 'Quick QR verification',
+    qrHint: 'Scan this QR code to look up this record on Tawthiq. Upload the PDF to verify file integrity.',
+    qrImageAlt: 'Verification QR code for {{serial}}',
+    downloadQr: 'Download QR',
+    openVerifyLink: 'Open verify link',
     fileErrors: {
       invalidJson: 'Please select a valid JSON receipt file (.json).',
       tooLarge: 'The selected receipt file is too large.',

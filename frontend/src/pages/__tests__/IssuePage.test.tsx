@@ -202,6 +202,14 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
     expect(
       within(receiptCard).getByText('Document Fingerprint (SHA-256)').closest('div')
     ).not.toHaveClass('sm:col-span-2');
+    expect(
+      within(receiptCard).getByRole('img', { name: /verification qr code for cc-\d{4}-00421/i })
+    ).toBeInTheDocument();
+    expect(within(receiptCard).getByRole('button', { name: /download qr/i })).toBeInTheDocument();
+    expect(within(receiptCard).getByRole('link', { name: /open verify link/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('/verify?serial=CC-')
+    );
 
     // Verify holderRef was computed (non-zero) when matricule was provided
     expect(issueSpy.mock.calls[0]?.[0].holderRef).not.toBe(ZeroHash);

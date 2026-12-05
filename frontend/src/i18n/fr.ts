@@ -233,6 +233,19 @@ export const fr: Translations = {
     tryAgain: 'Réessayer',
     disabledLookupHint:
       'Saisissez un numéro de série valide ou des chiffres ci-dessus pour rechercher.',
+    qr: {
+      heading: 'Vérifier par QR code (optionnel)',
+      hint: 'Importez l’image QR d’un reçu ou scannez-la avec votre caméra.',
+      uploadImage: 'Importer une image QR',
+      scanCamera: 'Scanner avec la caméra',
+      stopCamera: 'Arrêter la caméra',
+      cameraPrompt: 'Pointez votre caméra vers un QR code de vérification Tawthiq.',
+      invalidImage: 'Veuillez sélectionner une image valide (.png, .jpg, .svg).',
+      noQrFound: 'Aucun QR code lisible n’a été détecté dans cette image.',
+      unsupportedPayload: 'Ce QR code ne contient pas de numéro de série ou d’empreinte Tawthiq valide.',
+      cameraUnavailable: 'La lecture par caméra n’est pas disponible dans ce navigateur.',
+      cameraDenied: 'Accès à la caméra refusé. Vérifiez les permissions ou importez une image.',
+    },
   },
   receipt: {
     registeredLabel: 'Certificat enregistré',
@@ -244,6 +257,11 @@ export const fr: Translations = {
     copySalt: 'Copier le sel',
     keepSaltWarning:
       'Conservez ce reçu : vous aurez besoin du sel pour consulter vos certificats.',
+    qrHeading: 'Vérification rapide par QR code',
+    qrHint: 'Scannez ce QR code pour consulter ce certificat sur Tawthiq. Importez le PDF pour prouver l’intégrité du fichier.',
+    qrImageAlt: 'QR code de vérification pour {{serial}}',
+    downloadQr: 'Télécharger QR',
+    openVerifyLink: 'Ouvrir le lien',
     fileErrors: {
       invalidJson: 'Veuillez sélectionner un fichier reçu JSON valide (.json).',
       tooLarge: 'Le fichier reçu sélectionné est trop volumineux.',

@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { AlertBanner } from '../components/AlertBanner';
 import { CopyableHash } from '../components/CopyableHash';
 import { CredentialDetails, formatUtcDate } from '../components/CredentialDetails';
@@ -15,6 +16,12 @@ import { getErrorMessage } from '../lib/errors';
 import { hashFile } from '../lib/hash';
 import { ICONS } from '../lib/icons';
 import { MOCK_SEED_HASHES } from '../lib/MockRegistry';
+import {
+  decodeQrFromImageFile,
+  decodeQrFromVideoFrame,
+  parseQrVerifyPayload,
+  QrDecodeError,
+} from '../lib/qr';
 import { parseSerial } from '../lib/serial';
 import { cleanSerialInput, validateSerial } from '../lib/validation';
 import { CredentialStatus, VerifyResult } from '../types/credential';
@@ -41,15 +48,140 @@ function formatFileSize(bytes: number, unitMb: string, unitKb: string): string {
 export function VerifyPage() {
   const { client, isMock, mockVerifyOverride, setMockVerifyOverride } = useChain();
   const { t, lang } = useI18n();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [phase, setPhase] = useState<VerifyPhase>({ kind: 'idle' });
   const [serialInput, setSerialInput] = useState('');
   const [serialTouched, setSerialTouched] = useState(false);
   const [serialSubmitAttempted, setSerialSubmitAttempted] = useState(false);
+  const [qrError, setQrError] = useState<string | null>(null);
+  const [cameraActive, setCameraActive] = useState(false);
   const [overridePreview, setOverridePreview] = useState<{
     result: VerifyResult;
     source: 'file' | 'serial';
   } | null>(null);
+
+  const qrInputRef = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const scanFrameRef = useRef<number | null>(null);
+  const lastAutoQueryRef = useRef<string | null>(null);
+
+  const stopCamera = useCallback(() => {
+    if (scanFrameRef.current !== null) {
+      window.cancelAnimationFrame(scanFrameRef.current);
+      scanFrameRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      for (const track of mediaStreamRef.current.getTracks()) {
+        track.stop();
+      }
+      mediaStreamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCameraActive(false);
+  }, []);
+
+  useEffect(() => stopCamera, [stopCamera]);
+
+  const runHashLookup = useCallback(
+    async (digest: string, label: string) => {
+      stopCamera();
+      setQrError(null);
+      setSerialTouched(false);
+      setSerialSubmitAttempted(false);
+      if (mockVerifyOverride !== 'auto') {
+        setMockVerifyOverride('auto');
+      }
+
+      setPhase({
+        kind: 'checking',
+        label,
+        mode: 'file',
+      });
+
+      try {
+        const result = await client.verify(digest);
+        setPhase({
+          kind: 'result',
+          result,
+          source: 'file',
+          checkedHash: digest,
+        });
+      } catch (err: unknown) {
+        setPhase({
+          kind: 'error',
+          message: getErrorMessage(err, lang),
+        });
+      }
+    },
+    [client, lang, mockVerifyOverride, setMockVerifyOverride, stopCamera]
+  );
+
+  const runSerialLookup = useCallback(
+    async (serialNum: number, displayLabel: string) => {
+      stopCamera();
+      setQrError(null);
+      if (mockVerifyOverride !== 'auto') {
+        setMockVerifyOverride('auto');
+      }
+
+      setPhase({
+        kind: 'checking',
+        label: displayLabel,
+        mode: 'serial',
+      });
+
+      try {
+        const result = await client.verifyBySerial(serialNum);
+        setPhase({
+          kind: 'result',
+          result,
+          source: 'serial',
+        });
+      } catch (err: unknown) {
+        setPhase({
+          kind: 'error',
+          message: getErrorMessage(err, lang),
+        });
+      }
+    },
+    [client, lang, mockVerifyOverride, setMockVerifyOverride, stopCamera]
+  );
+
+  // Auto-verify when opened via QR verification URL (?serial=... or ?hash=0x...)
+  const queryKey = searchParams.toString();
+  useEffect(() => {
+    const rawHash = searchParams.get('hash')?.trim() ?? '';
+    const rawSerial = searchParams.get('serial')?.trim() ?? '';
+    if (!rawHash && !rawSerial) {
+      lastAutoQueryRef.current = null;
+      return;
+    }
+    if (lastAutoQueryRef.current === queryKey) {
+      return;
+    }
+    lastAutoQueryRef.current = queryKey;
+
+    if (/^0x[0-9a-f]{64}$/i.test(rawHash)) {
+      const normalized = rawHash.toLowerCase();
+      void runHashLookup(normalized, normalized);
+      return;
+    }
+
+    if (rawSerial) {
+      const cleaned = cleanSerialInput(rawSerial);
+      const parsed = parseSerial(cleaned);
+      if (parsed !== null) {
+        setSerialInput(cleaned);
+        void runSerialLookup(parsed, cleaned);
+      } else {
+        setQrError(t.verify.qr.unsupportedPayload);
+      }
+    }
+  }, [queryKey, searchParams, runHashLookup, runSerialLookup, t.verify.qr.unsupportedPayload]);
 
   // Sync DevMockPanel Verify preview overrides cleanly when VITE_USE_MOCK=true
   useEffect(() => {
@@ -99,6 +231,8 @@ export function VerifyPage() {
     const file = files[0];
     if (!file) return;
 
+    stopCamera();
+    setQrError(null);
     setSerialTouched(false);
     setSerialSubmitAttempted(false);
     if (mockVerifyOverride !== 'auto') {
@@ -141,34 +275,110 @@ export function VerifyPage() {
       return;
     }
 
-    if (mockVerifyOverride !== 'auto') {
-      setMockVerifyOverride('auto');
+    await runSerialLookup(parsed, cleanedSerial);
+  }
+
+  function dispatchQrPayload(rawPayload: string): boolean {
+    const target = parseQrVerifyPayload(rawPayload);
+    if (!target) {
+      setQrError(t.verify.qr.unsupportedPayload);
+      return false;
     }
+    if (target.kind === 'hash') {
+      void runHashLookup(target.docHash, target.docHash);
+      return true;
+    }
+    setSerialInput(target.raw);
+    void runSerialLookup(target.serialNum, target.raw);
+    return true;
+  }
 
-    setPhase({
-      kind: 'checking',
-      label: cleanedSerial,
-      mode: 'serial',
-    });
+  async function handleQrImageSelected(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
 
+    setQrError(null);
     try {
-      const result = await client.verifyBySerial(parsed);
-      setPhase({
-        kind: 'result',
-        result,
-        source: 'serial',
-      });
+      const rawText = await decodeQrFromImageFile(file);
+      dispatchQrPayload(rawText);
     } catch (err: unknown) {
-      setPhase({
-        kind: 'error',
-        message: getErrorMessage(err, lang),
-      });
+      if (err instanceof QrDecodeError) {
+        if (err.code === 'INVALID_IMAGE') {
+          setQrError(t.verify.qr.invalidImage);
+        } else if (err.code === 'NO_QR_FOUND') {
+          setQrError(t.verify.qr.noQrFound);
+        } else {
+          setQrError(t.verify.qr.unsupportedPayload);
+        }
+        return;
+      }
+      setQrError(t.verify.qr.noQrFound);
     }
   }
 
+  async function handleStartCamera() {
+    setQrError(null);
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.mediaDevices ||
+      typeof navigator.mediaDevices.getUserMedia !== 'function'
+    ) {
+      setQrError(t.verify.qr.cameraUnavailable);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+      });
+      mediaStreamRef.current = stream;
+      setCameraActive(true);
+    } catch {
+      setQrError(t.verify.qr.cameraDenied);
+    }
+  }
+
+  useEffect(() => {
+    if (!cameraActive || !videoRef.current || !mediaStreamRef.current) {
+      return;
+    }
+    const video = videoRef.current;
+    video.srcObject = mediaStreamRef.current;
+    void video.play().catch(() => {});
+
+    const canvas = document.createElement('canvas');
+    let cancelled = false;
+
+    const scanLoop = () => {
+      if (cancelled) return;
+      const decoded = decodeQrFromVideoFrame(video, canvas);
+      if (decoded && dispatchQrPayload(decoded)) {
+        return;
+      }
+      scanFrameRef.current = window.requestAnimationFrame(scanLoop);
+    };
+
+    scanFrameRef.current = window.requestAnimationFrame(scanLoop);
+    return () => {
+      cancelled = true;
+      if (scanFrameRef.current !== null) {
+        window.cancelAnimationFrame(scanFrameRef.current);
+        scanFrameRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraActive]);
+
   function handleReset() {
+    stopCamera();
+    setQrError(null);
     setSerialTouched(false);
     setSerialSubmitAttempted(false);
+    lastAutoQueryRef.current = null;
+    if (searchParams.toString()) {
+      setSearchParams({}, { replace: true });
+    }
     if (mockVerifyOverride !== 'auto') {
       setMockVerifyOverride('auto');
     }
@@ -183,6 +393,9 @@ export function VerifyPage() {
   const CancelIcon = ICONS.cancel;
   const HelpIcon = ICONS.help_outline;
   const InfoIcon = ICONS.info;
+  const QrIcon = ICONS.qr_code;
+  const CameraIcon = ICONS.camera;
+  const UploadIcon = ICONS.upload_file;
 
   const activeResult =
     overridePreview !== null
@@ -520,6 +733,80 @@ export function VerifyPage() {
               </p>
             )}
           </form>
+
+          <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div className="flex flex-col gap-0.5">
+                <div className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface">
+                  <QrIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+                  <span>{t.verify.qr.heading}</span>
+                </div>
+                <p className="font-body text-label-md text-light-on-surface-variant">
+                  {t.verify.qr.hint}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-gutter-sm">
+                <input
+                  ref={qrInputRef}
+                  type="file"
+                  accept="image/*"
+                  aria-label={t.verify.qr.uploadImage}
+                  className="sr-only"
+                  onChange={(e) => void handleQrImageSelected(e)}
+                />
+                <button
+                  type="button"
+                  onClick={() => qrInputRef.current?.click()}
+                  className="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                >
+                  <UploadIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+                  <span>{t.verify.qr.uploadImage}</span>
+                </button>
+
+                {cameraActive ? (
+                  <button
+                    type="button"
+                    onClick={stopCamera}
+                    className="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm border border-revoked bg-revoked-container text-on-revoked-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                  >
+                    <CameraIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{t.verify.qr.stopCamera}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleStartCamera()}
+                    className="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                  >
+                    <CameraIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+                    <span>{t.verify.qr.scanCamera}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {cameraActive && (
+              <div className="flex flex-col items-center gap-gutter-xs pt-gutter-xs">
+                <video
+                  ref={videoRef}
+                  playsInline
+                  muted
+                  autoPlay
+                  className="w-full max-w-xs rounded-sm border border-light-outline-variant bg-black"
+                />
+                <p className="font-body text-label-md text-light-on-surface-variant">
+                  {t.verify.qr.cameraPrompt}
+                </p>
+              </div>
+            )}
+
+            {qrError && (
+              <p role="alert" className="font-body text-label-md text-revoked">
+                {qrError}
+              </p>
+            )}
+          </div>
         </section>
       )}
     </PageContainer>

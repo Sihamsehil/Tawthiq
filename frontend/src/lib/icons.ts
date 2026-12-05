@@ -1,6 +1,7 @@
 import {
   BadgeCheck,
   Ban,
+  Camera,
   Check,
   CircleAlert,
   CircleCheck,
@@ -19,6 +20,7 @@ import {
   LoaderCircle,
   Lock,
   Printer,
+  QrCode,
   ReceiptText,
   RotateCcw,
   ShieldAlert,
@@ -61,6 +63,8 @@ export const ICONS = {
   copied_check: Check,
   languages: Languages,
   warning: TriangleAlert,
+  qr_code: QrCode,
+  camera: Camera,
 } as const;
 
 export type DesignIconName = keyof typeof ICONS;

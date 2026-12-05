@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { Link, useInRouterContext } from 'react-router';
 import { useI18n } from '../i18n';
 import { ICONS } from '../lib/icons';
+import { buildVerifyUrl, generateQrPngDataUrl } from '../lib/qr';
 import { CredentialReceipt, CredentialType } from '../types/credential';
 import { CopyableHash, shortenHex } from './CopyableHash';
+import { QrCodeSvg } from './QrCodeSvg';
 import { useToast } from './Toast';
 
 export function downloadReceiptsJson(
@@ -36,6 +39,10 @@ export function ReceiptCard({ receipt }: ReceiptCardProps) {
   const InfoIcon = ICONS.info;
   const CopyIcon = ICONS.content_copy;
   const CheckIcon = ICONS.copied_check;
+  const QrIcon = ICONS.qr_code;
+  const inRouter = useInRouterContext();
+  const verifyUrl = buildVerifyUrl(receipt.serial);
+  const verifyRelativePath = `/verify?serial=${encodeURIComponent(receipt.serial)}`;
 
   const typeLabelMap: Record<CredentialType, string> = {
     [CredentialType.Course]: t.credentialTypes.course,
@@ -222,6 +229,65 @@ export function ReceiptCard({ receipt }: ReceiptCardProps) {
           </p>
         </div>
       )}
+
+      <section
+        aria-label={t.receipt.qrHeading}
+        className="print-preserve flex flex-col sm:flex-row items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low mb-gutter-lg"
+      >
+        <QrCodeSvg
+          value={verifyUrl}
+          size={112}
+          label={t.receipt.qrImageAlt.replace('{{serial}}', receipt.serial)}
+          className="shrink-0 p-1"
+        />
+        <div className="flex-1 flex flex-col gap-gutter-xs text-center sm:text-start min-w-0">
+          <div className="inline-flex items-center justify-center sm:justify-start gap-gutter-xs font-label text-label-md text-light-on-surface">
+            <QrIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+            <span>{t.receipt.qrHeading}</span>
+          </div>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            {t.receipt.qrHint}
+          </p>
+          <div className="no-print flex flex-wrap items-center justify-center sm:justify-start gap-gutter-sm pt-gutter-xs">
+            <button
+              type="button"
+              onClick={() => {
+                void generateQrPngDataUrl(verifyUrl)
+                  .then((dataUrl) => {
+                    const link = document.createElement('a');
+                    link.href = dataUrl;
+                    link.download = `tawthiq-qr-${receipt.serial}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  })
+                  .catch(() => {
+                    showToast('error', t.receipt.downloadQr);
+                  });
+              }}
+              className="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+            >
+              <DownloadIcon className="w-4 h-4" aria-hidden="true" />
+              <span>{t.receipt.downloadQr}</span>
+            </button>
+            {inRouter ? (
+              <Link
+                to={verifyRelativePath}
+                className="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              >
+                <span>{t.receipt.openVerifyLink}</span>
+              </Link>
+            ) : (
+              <a
+                href={verifyUrl}
+                className="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-sm py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              >
+                <span>{t.receipt.openVerifyLink}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
 
       <footer className="no-print flex flex-wrap items-center justify-end gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
         <button

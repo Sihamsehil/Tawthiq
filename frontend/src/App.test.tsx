@@ -53,7 +53,7 @@ describe('App shell & routing smoke test', () => {
 
   it('renders every mapped lucide-react icon without errors', () => {
     const names = Object.keys(ICONS) as DesignIconName[];
-    expect(names.length).toBe(27);
+    expect(names.length).toBe(29);
     const { container } = render(
       <div>
         {names.map((name) => {

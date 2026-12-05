@@ -25,9 +25,11 @@ function dataUrlToFile(dataUrl: string, name: string): File {
 function renderVerify({
   lang = 'en',
   registry = new MockRegistry({ writeDelayMs: 0 }),
+  initialPath = '/verify',
 }: {
   lang?: SupportedLang;
   registry?: RegistryClient;
+  initialPath?: string;
 } = {}) {
   return render(
     <AppProviders
@@ -36,7 +38,7 @@ function renderVerify({
       initialAccount={null}
       initialLang={lang}
     >
-      <MemoryRouter initialEntries={['/verify']}>
+      <MemoryRouter initialEntries={[initialPath]}>
         <AppRoutes />
       </MemoryRouter>
     </AppProviders>
@@ -319,5 +321,45 @@ describe('VerifyPage (Phase 6)', () => {
     expect(
       within(screen.getByRole('main')).queryByText('Hackathon national, 1ère place')
     ).not.toBeInTheDocument();
+  });
+
+  it('auto-verifies via QR URL ?serial= and ?hash= params and clears params on reset', async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderVerify({ initialPath: '/verify?serial=CC-2026-00419' });
+
+    expect(
+      await screen.findByText(
+        'This confirms a record exists. To prove a document is genuine, upload the PDF.'
+      )
+    ).toBeInTheDocument();
+    expect(within(screen.getByRole('main')).getByText('CC-2026-00419')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /check another file/i }));
+    expect(
+      await screen.findByRole('heading', { name: /verify a certificate independently/i })
+    ).toBeInTheDocument();
+    unmount();
+
+    const validFile = dataUrlToFile(validPdfDataUrl, 'valid.pdf');
+    const validHash = await hashFile(validFile);
+    renderVerify({ initialPath: `/verify?hash=${validHash}` });
+
+    expect(await screen.findByText('This document is authentic')).toBeInTheDocument();
+  });
+
+  it('renders optional QR verification controls and reports invalid QR image uploads', async () => {
+    renderVerify();
+
+    expect(screen.getByText('Verify via QR code (optional)')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /upload qr image/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /scan with camera/i })).toBeInTheDocument();
+
+    const fileInput = screen.getByLabelText(/upload qr image/i) as HTMLInputElement;
+    const invalidFile = new File(['not an image'], 'bad.txt', { type: 'text/plain' });
+    fireEvent.change(fileInput, { target: { files: [invalidFile] } });
+
+    expect(
+      await screen.findByText('Please choose a valid image file (.png, .jpg, .svg).')
+    ).toBeInTheDocument();
   });
 });
