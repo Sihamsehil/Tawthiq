@@ -23,7 +23,7 @@ export function HowItWorksModal({ open, onClose }: HowItWorksModalProps) {
         {t.howItWorks.steps.map((step) => (
           <li
             key={step.title}
-            className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md"
+            className="border-t border-light-outline-variant pt-gutter-sm"
           >
             <h4 className="font-title text-title-md text-light-on-surface">{step.title}</h4>
             <p className="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">

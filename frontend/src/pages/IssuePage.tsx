@@ -171,12 +171,10 @@ export function IssuePage() {
   const UploadIcon = ICONS.upload_file;
   const CopyIcon = ICONS.content_copy;
   const CheckIcon = ICONS.check_circle;
-  const ClockIcon = ICONS.schedule;
   const CopiedIcon = ICONS.copied_check;
 
   // Derived validation for Single mode
   const titleValidation = validatePublicTitle(title, t);
-  const titleOverLimit = titleValidation.bytes > MAX_TITLE_BYTES;
   const rawExpiryError = validateExpiryDate(expiryDateInput, noExpiry, t);
   const cleanExistingSalt = cleanSaltInput(existingSalt);
   const matriculeNeedsValue = studentMode === 'existing' && cleanExistingSalt.length > 0;
@@ -677,285 +675,342 @@ export function IssuePage() {
 
       {/* SINGLE FORM */}
       {!submitting && mode === 'single' && !issuedReceipt && (
-        <section className="no-print grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-          <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
-            <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <h2 className="font-title text-title-lg text-light-on-surface">
-                    {t.issue.stepChoosePdf}
-                  </h2>
-                  <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-xs">
-                    {t.form.required}
-                  </span>
-                </div>
-                {modeToggle}
-              </div>
-              <FileDropZone
-                compact
-                selectedSummary={singleSelectedSummary}
-                onFilesAccepted={(files) => void handleSingleFileAccepted(files)}
-              />
-              {selectedFile && (
-                <p className="inline-flex items-center gap-1.5 font-body text-label-md text-valid">
-                  <CheckIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{t.form.validField}</span>
-                </p>
-              )}
-            </div>
-
-            <form
-              onSubmit={(e) => void handleSingleSubmit(e)}
-              noValidate
-              className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-lg"
-            >
+        <section className="no-print max-w-3xl flex flex-col gap-gutter-lg">
+          <div className="flex flex-col gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h2 className="font-title text-title-lg text-light-on-surface">
-                {t.issue.stepDetails}
+                {t.issue.stepChoosePdf}
               </h2>
+              {modeToggle}
+            </div>
+            <FileDropZone
+              compact
+              selectedSummary={singleSelectedSummary}
+              onFilesAccepted={(files) => void handleSingleFileAccepted(files)}
+            />
+            {selectedFile && (
+              <p className="inline-flex items-center gap-1.5 font-body text-label-md text-valid">
+                <CheckIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t.form.validField}</span>
+              </p>
+            )}
+          </div>
 
-              {/* Required fields first */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
-                <FormField
-                  label={t.issue.credTypeLabel}
-                  requirement="required"
-                  hint={t.validation.credTypeHint}
-                  validMessage={t.form.validField}
-                >
-                  {({ id, describedBy, invalid, warning, valid }) => (
-                    <select
-                      id={id}
-                      aria-describedby={describedBy}
-                      aria-invalid={invalid}
-                      value={credType}
-                      onChange={(e) =>
-                        setCredType(Number(e.target.value) as CredentialType)
-                      }
-                      className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
-                        { invalid, warning, valid }
-                      )}`}
-                    >
-                      <option value={CredentialType.Course}>
-                        {t.credentialTypes.course}
-                      </option>
-                      <option value={CredentialType.Award}>
-                        {t.credentialTypes.award}
-                      </option>
-                      <option value={CredentialType.Internship}>
-                        {t.credentialTypes.internship}
-                      </option>
-                      <option value={CredentialType.Project}>
-                        {t.credentialTypes.project}
-                      </option>
-                    </select>
-                  )}
-                </FormField>
+          <form
+            onSubmit={(e) => void handleSingleSubmit(e)}
+            noValidate
+            className="flex flex-col gap-gutter-lg"
+          >
+            <h2 className="font-title text-title-lg text-light-on-surface">
+              {t.issue.stepDetails}
+            </h2>
 
-                <FormField
-                  label={t.issue.expiryDateLabel}
-                  requirement="required"
-                  hint={t.validation.expiryHint}
-                  headerRight={
-                    <label className="inline-flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={noExpiry}
-                        onChange={(e) => {
-                          setNoExpiry(e.target.checked);
-                          if (e.target.checked) {
-                            setExpiryTouched(false);
-                            setFormError(null);
-                          }
-                        }}
-                        className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-                      />
-                      <span>{t.issue.noExpiry}</span>
-                    </label>
-                  }
-                  error={visibleExpiryError}
-                  validMessage={
-                    noExpiry
-                      ? t.validation.expiryNoExpirySet
-                      : rawExpiryError === null
-                        ? t.form.validField
-                        : null
-                  }
-                >
-                  {({ id, describedBy, invalid, warning, valid }) => (
-                    <input
-                      id={id}
-                      aria-describedby={describedBy}
-                      aria-invalid={invalid}
-                      type="date"
-                      dir="ltr"
-                      autoComplete="off"
-                      disabled={noExpiry}
-                      value={expiryDateInput}
-                      placeholder="YYYY-MM-DD"
-                      onChange={(e) => {
-                        setExpiryDateInput(e.target.value);
-                        setFormError(null);
-                      }}
-                      onBlur={() => {
-                        if (!noExpiry) setExpiryTouched(true);
-                      }}
-                      className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
-                        { invalid, warning, valid, disabled: noExpiry }
-                      )}`}
-                    />
-                  )}
-                </FormField>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+              <FormField
+                label={t.issue.credTypeLabel}
+                validMessage={t.form.validField}
+              >
+                {({ id, describedBy, invalid, warning, valid }) => (
+                  <select
+                    id={id}
+                    aria-describedby={describedBy || undefined}
+                    aria-invalid={invalid}
+                    value={credType}
+                    onChange={(e) =>
+                      setCredType(Number(e.target.value) as CredentialType)
+                    }
+                    className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
+                      { invalid, warning, valid }
+                    )}`}
+                  >
+                    <option value={CredentialType.Course}>
+                      {t.credentialTypes.course}
+                    </option>
+                    <option value={CredentialType.Award}>
+                      {t.credentialTypes.award}
+                    </option>
+                    <option value={CredentialType.Internship}>
+                      {t.credentialTypes.internship}
+                    </option>
+                    <option value={CredentialType.Project}>
+                      {t.credentialTypes.project}
+                    </option>
+                  </select>
+                )}
+              </FormField>
 
               <FormField
-                label={t.issue.titleLabel}
-                requirement="required"
-                hint={t.validation.titleHint}
+                label={t.issue.expiryDateLabel}
                 headerRight={
-                  <span
-                    data-testid="title-byte-counter"
-                    dir="ltr"
-                    className={`font-mono text-mono-sm tabular-nums ${
-                      titleOverLimit
-                        ? 'text-revoked font-semibold'
-                        : titleValidation.warning !== null
-                          ? 'text-expired font-semibold'
-                          : 'text-light-on-surface-variant'
-                    }`}
-                  >
-                    {titleValidation.bytes} / {MAX_TITLE_BYTES} {t.issue.bytesLabel}
-                  </span>
+                  <label className="inline-flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={noExpiry}
+                      onChange={(e) => {
+                        setNoExpiry(e.target.checked);
+                        if (e.target.checked) {
+                          setExpiryTouched(false);
+                          setFormError(null);
+                        }
+                      }}
+                      className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
+                    />
+                    <span>{t.issue.noExpiry}</span>
+                  </label>
                 }
-                error={visibleTitleError}
-                warning={visibleTitleWarning}
+                error={visibleExpiryError}
                 validMessage={
-                  titleValidation.error === null && titleValidation.warning === null
-                    ? t.form.validField
-                    : null
+                  noExpiry
+                    ? t.validation.expiryNoExpirySet
+                    : rawExpiryError === null
+                      ? t.form.validField
+                      : null
                 }
               >
                 {({ id, describedBy, invalid, warning, valid }) => (
                   <input
                     id={id}
-                    aria-describedby={describedBy}
+                    aria-describedby={describedBy || undefined}
                     aria-invalid={invalid}
-                    type="text"
+                    type="date"
+                    dir="ltr"
                     autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                    value={title}
-                    placeholder={t.issue.titlePlaceholder}
+                    disabled={noExpiry}
+                    value={expiryDateInput}
+                    placeholder="2027-06-30"
                     onChange={(e) => {
-                      setTitle(e.target.value);
+                      setExpiryDateInput(e.target.value);
                       setFormError(null);
                     }}
-                    onBlur={() => setTitleTouched(true)}
-                    className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
-                      { invalid, warning, valid }
+                    onBlur={() => {
+                      if (!noExpiry) setExpiryTouched(true);
+                    }}
+                    className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
+                      { invalid, warning, valid, disabled: noExpiry }
                     )}`}
                   />
                 )}
               </FormField>
+            </div>
 
-              {/* Optional section */}
-              <div className="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
-                <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <div className="flex flex-wrap items-center gap-gutter-xs">
-                    <span className="px-1.5 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-xs">
-                      {t.form.optionalSection}
-                    </span>
-                    <h3 className="font-title text-title-md text-light-on-surface">
-                      {t.issue.studentRefHeading}
-                    </h3>
-                  </div>
-
-                  <div className="inline-flex rounded-sm border border-light-outline-variant bg-light-surface-container-low p-0.5">
-                    <button
-                      type="button"
-                      aria-pressed={studentMode === 'new'}
-                      onClick={() => {
-                        setStudentMode('new');
-                        setExistingReceiptError(null);
-                        setFormError(null);
-                      }}
-                      className={`px-gutter-sm py-1 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
-                        studentMode === 'new'
-                          ? 'bg-light-primary text-light-on-primary'
-                          : 'text-light-on-surface-variant hover:bg-light-surface-container'
-                      }`}
-                    >
-                      {t.issue.studentModeNew}
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={studentMode === 'existing'}
-                      onClick={() => {
-                        setStudentMode('existing');
-                        setFormError(null);
-                      }}
-                      className={`px-gutter-sm py-1 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
-                        studentMode === 'existing'
-                          ? 'bg-light-primary text-light-on-primary'
-                          : 'text-light-on-surface-variant hover:bg-light-surface-container'
-                      }`}
-                    >
-                      {t.issue.studentModeExisting}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
-                  <p className="font-body text-label-md text-light-on-surface-variant">
-                    {t.issue.sameSaltHint}
-                  </p>
-                  <span className="font-label text-label-md text-light-on-surface-variant">
-                    {t.issue.storedAsHash}
+            <FormField
+              label={t.issue.titleLabel}
+              headerRight={
+                titleValidation.bytes >= MAX_TITLE_BYTES - 10 ? (
+                  <span
+                    data-testid="title-byte-counter"
+                    dir="ltr"
+                    className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
+                  >
+                    {titleValidation.bytes} / {MAX_TITLE_BYTES} {t.issue.bytesLabel}
                   </span>
+                ) : undefined
+              }
+              error={visibleTitleError}
+              warning={visibleTitleWarning}
+              validMessage={
+                titleValidation.error === null && titleValidation.warning === null
+                  ? t.form.validField
+                  : null
+              }
+            >
+              {({ id, describedBy, invalid, warning, valid }) => (
+                <input
+                  id={id}
+                  aria-describedby={describedBy || undefined}
+                  aria-invalid={invalid}
+                  type="text"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  value={title}
+                  placeholder={t.issue.titlePlaceholder}
+                  onChange={(e) => {
+                    setTitle(e.target.value);
+                    setFormError(null);
+                  }}
+                  onBlur={() => setTitleTouched(true)}
+                  className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
+                    { invalid, warning, valid }
+                  )}`}
+                />
+              )}
+            </FormField>
+
+            {/* Optional student reference section */}
+            <div className="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 className="font-title text-title-md text-light-on-surface">
+                  {t.issue.studentRefHeading}{' '}
+                  <span className="font-body text-label-md text-light-on-surface-variant">
+                    ({t.form.optional.toLowerCase()})
+                  </span>
+                </h3>
+
+                <div className="inline-flex rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-0.5">
+                  <button
+                    type="button"
+                    aria-pressed={studentMode === 'new'}
+                    onClick={() => {
+                      setStudentMode('new');
+                      setExistingReceiptError(null);
+                      setFormError(null);
+                    }}
+                    className={`px-gutter-sm py-1 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
+                      studentMode === 'new'
+                        ? 'bg-light-primary text-light-on-primary'
+                        : 'text-light-on-surface-variant hover:bg-light-surface-container-low'
+                    }`}
+                  >
+                    {t.issue.studentModeNew}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={studentMode === 'existing'}
+                    onClick={() => {
+                      setStudentMode('existing');
+                      setFormError(null);
+                    }}
+                    className={`px-gutter-sm py-1 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
+                      studentMode === 'existing'
+                        ? 'bg-light-primary text-light-on-primary'
+                        : 'text-light-on-surface-variant hover:bg-light-surface-container-low'
+                    }`}
+                  >
+                    {t.issue.studentModeExisting}
+                  </button>
                 </div>
+              </div>
 
-                {studentMode === 'existing' && (
-                  <div className="flex flex-col gap-gutter-xs">
-                    <input
-                      ref={existingReceiptInputRef}
-                      type="file"
-                      accept=".json,application/json"
-                      aria-label={t.issue.uploadPreviousReceipt}
-                      className="sr-only"
-                      onChange={(e) => {
-                        void handleExistingReceiptSelected(e.target.files?.[0]);
-                        e.target.value = '';
-                      }}
-                    />
-                    <div className="flex flex-wrap items-center gap-gutter-sm">
-                      <button
-                        type="button"
-                        onClick={() => existingReceiptInputRef.current?.click()}
-                        className="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-                      >
-                        <UploadIcon className="w-4 h-4 text-light-primary" aria-hidden="true" />
-                        <span>{t.issue.uploadPreviousReceipt}</span>
-                      </button>
+              {studentMode === 'existing' && (
+                <div className="flex flex-col gap-gutter-xs">
+                  <input
+                    ref={existingReceiptInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    aria-label={t.issue.uploadPreviousReceipt}
+                    className="sr-only"
+                    onChange={(e) => {
+                      void handleExistingReceiptSelected(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                  />
+                  <div className="flex flex-wrap items-center gap-gutter-sm">
+                    <button
+                      type="button"
+                      onClick={() => existingReceiptInputRef.current?.click()}
+                      className="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                    >
+                      <UploadIcon className="w-4 h-4 text-light-primary" aria-hidden="true" />
+                      <span>{t.issue.uploadPreviousReceipt}</span>
+                    </button>
 
-                      {existingReceiptLoaded && !existingReceiptError && (
-                        <span className="font-body text-label-md text-valid font-semibold">
-                          {t.issue.existingReceiptLoaded}
-                        </span>
-                      )}
-                    </div>
-
-                    {existingReceiptError && (
-                      <AlertBanner message={existingReceiptError} />
+                    {existingReceiptLoaded && !existingReceiptError && (
+                      <span className="font-body text-label-md text-valid font-semibold">
+                        {t.issue.existingReceiptLoaded}
+                      </span>
                     )}
                   </div>
-                )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+                  {existingReceiptError && (
+                    <AlertBanner message={existingReceiptError} />
+                  )}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+                <FormField
+                  label={t.issue.matriculeLabel}
+                  requirement="optional"
+                  error={visibleMatriculeError}
+                  validMessage={
+                    matricule.trim().length > 0 && rawMatriculeError === null
+                      ? t.form.validField
+                      : null
+                  }
+                >
+                  {({ id, describedBy, invalid, warning, valid }) => (
+                    <input
+                      id={id}
+                      aria-describedby={describedBy || undefined}
+                      aria-invalid={invalid}
+                      type="text"
+                      dir="ltr"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      value={matricule}
+                      placeholder={t.issue.matriculePlaceholder}
+                      onChange={(e) => {
+                        setMatricule(e.target.value);
+                        setExistingReceiptLoaded(false);
+                        setFormError(null);
+                      }}
+                      onBlur={() => setMatriculeTouched(true)}
+                      className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
+                        { invalid, warning, valid }
+                      )}`}
+                    />
+                  )}
+                </FormField>
+
+                {studentMode === 'new' ? (
                   <FormField
-                    label={t.issue.matriculeLabel}
+                    label={t.issue.saltLabel}
                     requirement="optional"
-                    hint={t.validation.matriculeHint}
-                    error={visibleMatriculeError}
                     validMessage={
                       matricule.trim().length > 0 && rawMatriculeError === null
+                        ? t.form.validField
+                        : null
+                    }
+                  >
+                    {({ id, describedBy }) => (
+                      <div className="flex items-center gap-gutter-xs">
+                        <input
+                          id={id}
+                          aria-describedby={describedBy || undefined}
+                          type="text"
+                          dir="ltr"
+                          readOnly
+                          autoComplete="off"
+                          value={salt}
+                          className="flex-1 min-w-0 min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface-variant border border-light-outline-variant tabular-nums"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyNewSalt()}
+                          aria-label={t.receipt.copySalt}
+                          title={t.receipt.copySalt}
+                          className="inline-flex items-center gap-1 min-h-[44px] px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md shrink-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                        >
+                          {newSaltCopied ? (
+                            <CopiedIcon className="w-4 h-4 text-valid" aria-hidden="true" />
+                          ) : (
+                            <CopyIcon className="w-4 h-4" aria-hidden="true" />
+                          )}
+                          <span>{newSaltCopied ? t.common.copied : t.common.copy}</span>
+                        </button>
+                      </div>
+                    )}
+                  </FormField>
+                ) : (
+                  <FormField
+                    label={t.issue.existingSaltLabel}
+                    requirement="optional"
+                    headerRight={
+                      cleanExistingSalt.length >= SALT_CHARS - 10 ? (
+                        <span
+                          data-testid="existing-salt-counter"
+                          dir="ltr"
+                          className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
+                        >
+                          {cleanExistingSalt.length} / {SALT_CHARS}
+                        </span>
+                      ) : undefined
+                    }
+                    error={visibleExistingSaltError}
+                    validMessage={
+                      cleanExistingSalt.length > 0 && rawExistingSaltError === null
                         ? t.form.validField
                         : null
                     }
@@ -963,226 +1018,53 @@ export function IssuePage() {
                     {({ id, describedBy, invalid, warning, valid }) => (
                       <input
                         id={id}
-                        aria-describedby={describedBy}
+                        aria-describedby={describedBy || undefined}
                         aria-invalid={invalid}
                         type="text"
                         dir="ltr"
                         autoComplete="off"
                         autoCorrect="off"
                         autoCapitalize="off"
-                        value={matricule}
-                        placeholder={t.issue.matriculePlaceholder}
+                        value={existingSalt}
+                        placeholder={t.issue.existingSaltPlaceholder}
                         onChange={(e) => {
-                          setMatricule(e.target.value);
+                          setExistingSalt(cleanSaltInput(e.target.value));
                           setExistingReceiptLoaded(false);
                           setFormError(null);
                         }}
-                        onBlur={() => setMatriculeTouched(true)}
-                        className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
+                        onPaste={(e) => {
+                          const pasted = e.clipboardData.getData('text');
+                          if (pasted) {
+                            e.preventDefault();
+                            setExistingSalt(cleanSaltInput(pasted));
+                            setExistingReceiptLoaded(false);
+                            setFormError(null);
+                          }
+                        }}
+                        onBlur={() => setExistingSaltTouched(true)}
+                        className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm border tabular-nums ${getFieldBorderClasses(
                           { invalid, warning, valid }
                         )}`}
                       />
                     )}
                   </FormField>
-
-                  {studentMode === 'new' ? (
-                    <FormField
-                      label={t.issue.saltLabel}
-                      requirement="optional"
-                      hint={t.validation.newSaltHint}
-                      validMessage={
-                        matricule.trim().length > 0 && rawMatriculeError === null
-                          ? t.form.validField
-                          : null
-                      }
-                    >
-                      {({ id, describedBy }) => (
-                        <div className="flex items-center gap-gutter-xs">
-                          <input
-                            id={id}
-                            aria-describedby={describedBy}
-                            type="text"
-                            dir="ltr"
-                            readOnly
-                            autoComplete="off"
-                            value={salt}
-                            className="flex-1 min-w-0 min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant border border-light-outline-variant tabular-nums"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => void handleCopyNewSalt()}
-                            aria-label={t.receipt.copySalt}
-                            title={t.receipt.copySalt}
-                            className="inline-flex items-center gap-1 min-h-[44px] px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md shrink-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-                          >
-                            {newSaltCopied ? (
-                              <CopiedIcon className="w-4 h-4 text-valid" aria-hidden="true" />
-                            ) : (
-                              <CopyIcon className="w-4 h-4" aria-hidden="true" />
-                            )}
-                            <span>{newSaltCopied ? t.common.copied : t.common.copy}</span>
-                          </button>
-                        </div>
-                      )}
-                    </FormField>
-                  ) : (
-                    <FormField
-                      label={t.issue.existingSaltLabel}
-                      requirement="optional"
-                      hint={t.validation.existingSaltHint}
-                      headerRight={
-                        <span
-                          data-testid="existing-salt-counter"
-                          dir="ltr"
-                          className={`font-mono text-mono-sm tabular-nums ${
-                            cleanExistingSalt.length > SALT_CHARS
-                              ? 'text-revoked font-semibold'
-                              : 'text-light-on-surface-variant'
-                          }`}
-                        >
-                          {cleanExistingSalt.length} / {SALT_CHARS}
-                        </span>
-                      }
-                      error={visibleExistingSaltError}
-                      validMessage={
-                        cleanExistingSalt.length > 0 && rawExistingSaltError === null
-                          ? t.form.validField
-                          : null
-                      }
-                    >
-                      {({ id, describedBy, invalid, warning, valid }) => (
-                        <input
-                          id={id}
-                          aria-describedby={describedBy}
-                          aria-invalid={invalid}
-                          type="text"
-                          dir="ltr"
-                          autoComplete="off"
-                          autoCorrect="off"
-                          autoCapitalize="off"
-                          value={existingSalt}
-                          placeholder={t.issue.existingSaltPlaceholder}
-                          onChange={(e) => {
-                            setExistingSalt(cleanSaltInput(e.target.value));
-                            setExistingReceiptLoaded(false);
-                            setFormError(null);
-                          }}
-                          onPaste={(e) => {
-                            const pasted = e.clipboardData.getData('text');
-                            if (pasted) {
-                              e.preventDefault();
-                              setExistingSalt(cleanSaltInput(pasted));
-                              setExistingReceiptLoaded(false);
-                              setFormError(null);
-                            }
-                          }}
-                          onBlur={() => setExistingSaltTouched(true)}
-                          className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm border tabular-nums ${getFieldBorderClasses(
-                            { invalid, warning, valid }
-                          )}`}
-                        />
-                      )}
-                    </FormField>
-                  )}
-                </div>
+                )}
               </div>
-
-              {formError && <AlertBanner message={formError} />}
-
-              <div className="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                  <div
-                    aria-label={t.issue.checklistTitle}
-                    className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex-1 flex flex-col gap-gutter-xs"
-                  >
-                    <p className="font-title text-title-md text-light-on-surface">
-                      {t.issue.checklistTitle}
-                    </p>
-                    <ul className="flex flex-col gap-gutter-xs font-body text-label-md text-light-on-surface-variant">
-                      <li className="inline-flex items-center gap-1.5">
-                        {selectedFile ? (
-                          <CheckIcon className="w-4 h-4 shrink-0 text-valid" aria-hidden="true" />
-                        ) : (
-                          <ClockIcon
-                            className="w-4 h-4 shrink-0 text-light-on-surface-variant"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className={selectedFile ? 'text-light-on-surface font-semibold' : undefined}>
-                          {t.issue.checklistPdf}
-                        </span>
-                      </li>
-                      <li className="inline-flex items-center gap-1.5">
-                        {titleValidation.error === null ? (
-                          <CheckIcon className="w-4 h-4 shrink-0 text-valid" aria-hidden="true" />
-                        ) : (
-                          <ClockIcon
-                            className="w-4 h-4 shrink-0 text-light-on-surface-variant"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span
-                          className={
-                            titleValidation.error === null
-                              ? 'text-light-on-surface font-semibold'
-                              : undefined
-                          }
-                        >
-                          {t.issue.checklistTitleItem}
-                        </span>
-                      </li>
-                      <li className="inline-flex items-center gap-1.5">
-                        {rawExpiryError === null ? (
-                          <CheckIcon className="w-4 h-4 shrink-0 text-valid" aria-hidden="true" />
-                        ) : (
-                          <ClockIcon
-                            className="w-4 h-4 shrink-0 text-light-on-surface-variant"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span
-                          className={
-                            rawExpiryError === null
-                              ? 'text-light-on-surface font-semibold'
-                              : undefined
-                          }
-                        >
-                          {t.issue.checklistExpiry}
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-col items-stretch sm:items-end gap-gutter-xs shrink-0 sm:max-w-[260px]">
-                    <button
-                      type="submit"
-                      disabled={submitting || hasSingleRequiredError}
-                      className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-                    >
-                      <EditIcon className="w-5 h-5" aria-hidden="true" />
-                      <span>{t.issue.confirmAndSign}</span>
-                    </button>
-                    {!submitting && hasSingleRequiredError && (
-                      <p className="font-body text-label-md text-light-on-surface-variant sm:text-end">
-                        {t.issue.submitDisabledHint}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <aside className="lg:col-span-4 flex flex-col gap-gutter-md">
-            <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
-              <h2 className="font-title text-title-md text-light-on-surface">
-                {t.issue.whatBecomesPublicTitle}
-              </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">
-                {t.issue.whatBecomesPublicBody}
-              </p>
             </div>
-          </aside>
+
+            {formError && <AlertBanner message={formError} />}
+
+            <div className="border-t border-light-outline-variant pt-gutter-md flex justify-end">
+              <button
+                type="submit"
+                disabled={submitting || hasSingleRequiredError}
+                className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              >
+                <EditIcon className="w-5 h-5" aria-hidden="true" />
+                <span>{t.issue.confirmAndSign}</span>
+              </button>
+            </div>
+          </form>
         </section>
       )}
 
@@ -1226,7 +1108,7 @@ export function IssuePage() {
       {/* BATCH FORM */}
       {!submitting && mode === 'batch' && !batchReceipts && (
         <section className="no-print flex flex-col gap-gutter-lg">
-          <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h2 className="font-title text-title-lg text-light-on-surface">
                 {t.issue.stepChoosePdf}
@@ -1235,15 +1117,10 @@ export function IssuePage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  {t.issue.batch.hint}
-                </p>
-                <p className="font-body text-label-md text-light-on-surface-variant">
-                  {t.issue.batch.noStudentRefNote}
-                </p>
-              </div>
-              <span className="px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md tabular-nums">
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t.issue.batch.hint}
+              </p>
+              <span className="px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md tabular-nums">
                 {t.issue.batch.countLabel.replace('{{count}}', String(batchItems.length))}
               </span>
             </div>
@@ -1258,14 +1135,12 @@ export function IssuePage() {
               <div className="md:col-span-4">
                 <FormField
                   label={t.issue.batch.defaultType}
-                  requirement="required"
-                  hint={t.validation.credTypeHint}
                   validMessage={t.form.validField}
                 >
                   {({ id, describedBy, invalid, warning, valid }) => (
                     <select
                       id={id}
-                      aria-describedby={describedBy}
+                      aria-describedby={describedBy || undefined}
                       aria-invalid={invalid}
                       value={batchDefaultType}
                       onChange={(e) =>
@@ -1286,12 +1161,12 @@ export function IssuePage() {
                 </FormField>
               </div>
 
-              <div className="md:col-span-3 md:pt-7">
+              <div className="md:col-span-3 md:pt-[24px]">
                 <button
                   type="button"
                   onClick={applyDefaultTypeToBatch}
                   disabled={batchItems.length === 0}
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
                 >
                   {t.issue.batch.applyDefaults}
                 </button>
@@ -1300,8 +1175,6 @@ export function IssuePage() {
               <div className="md:col-span-5">
                 <FormField
                   label={t.issue.expiryDateLabel}
-                  requirement="required"
-                  hint={t.validation.expiryHint}
                   headerRight={
                     <label className="inline-flex items-center gap-gutter-xs text-label-md text-light-on-surface-variant cursor-pointer">
                       <input
@@ -1328,14 +1201,14 @@ export function IssuePage() {
                   {({ id, describedBy, invalid, warning, valid }) => (
                     <input
                       id={id}
-                      aria-describedby={describedBy}
+                      aria-describedby={describedBy || undefined}
                       aria-invalid={invalid}
                       type="date"
                       dir="ltr"
                       autoComplete="off"
                       disabled={batchNoExpiry}
                       value={batchExpiryInput}
-                      placeholder="YYYY-MM-DD"
+                      placeholder="2027-06-30"
                       onChange={(e) => setBatchExpiryInput(e.target.value)}
                       onBlur={() => {
                         if (!batchNoExpiry) setBatchExpiryTouched(true);
@@ -1394,18 +1267,14 @@ export function IssuePage() {
                             : 'border-light-outline-variant'
                         }`}
                       />
-                      <span
-                        dir="ltr"
-                        className={`font-mono text-xs tabular-nums ${
-                          bytes > MAX_TITLE_BYTES || !item.title.trim()
-                            ? 'text-revoked font-semibold'
-                            : bytes >= 56
-                              ? 'text-expired font-semibold'
-                              : 'text-light-on-surface-variant'
-                        }`}
-                      >
-                        {bytes} / {MAX_TITLE_BYTES} {t.issue.bytesLabel}
-                      </span>
+                      {bytes >= MAX_TITLE_BYTES - 10 && (
+                        <span
+                          dir="ltr"
+                          className="font-mono text-xs tabular-nums text-light-on-surface-variant"
+                        >
+                          {bytes} / {MAX_TITLE_BYTES} {t.issue.bytesLabel}
+                        </span>
+                      )}
                     </div>
 
                     <div className="md:col-span-2">
@@ -1451,12 +1320,7 @@ export function IssuePage() {
 
           {batchError && <AlertBanner message={batchError} />}
 
-          <div className="flex flex-wrap items-center justify-end gap-gutter-md">
-            {!submitting && hasBatchRequiredError && (
-              <p className="flex-1 min-w-[200px] font-body text-label-md text-light-on-surface-variant">
-                {t.issue.batchDisabledHint}
-              </p>
-            )}
+          <div className="flex justify-end">
             <button
               type="button"
               disabled={submitting || hasBatchRequiredError}
@@ -1598,20 +1462,16 @@ export function IssuePage() {
         )}
         <FormField
           label={t.issue.revokeModal.reasonLabel}
-          requirement="required"
-          hint={t.validation.revokeReasonHint}
           headerRight={
-            <span
-              data-testid="revoke-reason-counter"
-              dir="ltr"
-              className={`font-mono text-mono-sm tabular-nums ${
-                revokeReason.trim().length > MAX_REVOKE_REASON_CHARS
-                  ? 'text-revoked font-semibold'
-                  : 'text-light-on-surface-variant'
-              }`}
-            >
-              {revokeReason.trim().length} / {MAX_REVOKE_REASON_CHARS}
-            </span>
+            revokeReason.trim().length >= MAX_REVOKE_REASON_CHARS - 10 ? (
+              <span
+                data-testid="revoke-reason-counter"
+                dir="ltr"
+                className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
+              >
+                {revokeReason.trim().length} / {MAX_REVOKE_REASON_CHARS}
+              </span>
+            ) : undefined
           }
           error={visibleRevokeReasonError}
           validMessage={rawRevokeReasonError === null ? t.form.validField : null}
@@ -1619,7 +1479,7 @@ export function IssuePage() {
           {({ id, describedBy, invalid, warning, valid }) => (
             <input
               id={id}
-              aria-describedby={describedBy}
+              aria-describedby={describedBy || undefined}
               aria-invalid={invalid}
               type="text"
               autoComplete="off"
@@ -1639,11 +1499,6 @@ export function IssuePage() {
           )}
         </FormField>
         {revokeError && <AlertBanner message={revokeError} />}
-        {!revoking && rawRevokeReasonError !== null && (
-          <p className="font-body text-label-md text-light-on-surface-variant">
-            {t.issue.revokeModal.reasonDisabledHint}
-          </p>
-        )}
       </ConfirmModal>
     </PageContainer>
   );

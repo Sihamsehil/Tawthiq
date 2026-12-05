@@ -82,7 +82,6 @@ export function HolderPage() {
   const ReceiptIcon = ICONS.receipt_long;
   const CloseIcon = ICONS.close;
   const UploadIcon = ICONS.upload_file;
-  const LockIcon = ICONS.lock;
   const CheckIcon = ICONS.check_circle;
 
   useModalFocusTrap({
@@ -233,11 +232,6 @@ export function HolderPage() {
           </p>
         </div>
 
-        <div className="flex items-center justify-center gap-gutter-sm text-light-on-surface-variant">
-          <LockIcon className="w-[18px] h-[18px] text-light-primary shrink-0" aria-hidden="true" />
-          <p className="font-body text-body-md">{t.holder.uploadPrivacyNote}</p>
-        </div>
-
         {receiptLoaded && !receiptError && (
           <div
             role="status"
@@ -261,11 +255,11 @@ export function HolderPage() {
         <div className="h-px flex-1 bg-light-outline-variant" />
       </div>
 
-      {/* Secondary Action: Manual Entry */}
+      {/* Secondary Action: Manual Lookup */}
       <form
         onSubmit={(e) => void handleLookup(e)}
         noValidate
-        className="no-print rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md"
+        className="no-print flex flex-col gap-gutter-md"
       >
         <h2 className="font-title text-title-md text-light-on-surface">
           {t.holder.manualHeading}
@@ -274,15 +268,13 @@ export function HolderPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
           <FormField
             label={t.holder.matriculeLabel}
-            requirement="required"
-            hint={t.validation.matriculeHint}
             error={visibleMatriculeError}
             validMessage={rawMatriculeError === null ? t.form.validField : null}
           >
             {({ id, describedBy, invalid, warning, valid }) => (
               <input
                 id={id}
-                aria-describedby={describedBy}
+                aria-describedby={describedBy || undefined}
                 aria-invalid={invalid}
                 type="text"
                 dir="ltr"
@@ -305,20 +297,16 @@ export function HolderPage() {
 
           <FormField
             label={t.holder.saltLabel}
-            requirement="required"
-            hint={t.validation.existingSaltHint}
             headerRight={
-              <span
-                data-testid="holder-salt-counter"
-                dir="ltr"
-                className={`font-mono text-mono-sm tabular-nums ${
-                  cleanedSalt.length > SALT_CHARS
-                    ? 'text-revoked font-semibold'
-                    : 'text-light-on-surface-variant'
-                }`}
-              >
-                {cleanedSalt.length} / {SALT_CHARS}
-              </span>
+              cleanedSalt.length >= SALT_CHARS - 10 ? (
+                <span
+                  data-testid="holder-salt-counter"
+                  dir="ltr"
+                  className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
+                >
+                  {cleanedSalt.length} / {SALT_CHARS}
+                </span>
+              ) : undefined
             }
             error={visibleSaltError}
             validMessage={rawSaltError === null ? t.form.validField : null}
@@ -326,7 +314,7 @@ export function HolderPage() {
             {({ id, describedBy, invalid, warning, valid }) => (
               <input
                 id={id}
-                aria-describedby={describedBy}
+                aria-describedby={describedBy || undefined}
                 aria-invalid={invalid}
                 type="text"
                 dir="ltr"
@@ -356,12 +344,7 @@ export function HolderPage() {
           </FormField>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
-          {!loading && hasRequiredError && (
-            <p className="flex-1 min-w-[200px] font-body text-label-md text-light-on-surface-variant">
-              {t.holder.disabledLookupHint}
-            </p>
-          )}
+        <div className="flex justify-end pt-gutter-xs">
           <button
             type="submit"
             disabled={loading || hasRequiredError}

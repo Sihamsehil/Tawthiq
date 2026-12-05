@@ -12,7 +12,7 @@ export interface FormFieldControlProps {
 
 export interface FormFieldProps {
   label: string;
-  hint: string;
+  hint?: string;
   requirement?: 'required' | 'optional';
   headerRight?: ReactNode;
   error?: string | null;
@@ -50,7 +50,6 @@ export function getFieldBorderClasses({
 
 export function FormField({
   label,
-  hint,
   requirement,
   headerRight,
   error = null,
@@ -61,7 +60,6 @@ export function FormField({
 }: FormFieldProps) {
   const { t } = useI18n();
   const inputId = useId();
-  const hintId = useId();
   const statusId = useId();
 
   const ErrorIcon = ICONS.error;
@@ -72,7 +70,7 @@ export function FormField({
   const isWarning = !isInvalid && Boolean(warning);
   const isValid = !isInvalid && !isWarning && Boolean(validMessage);
   const hasStatus = isInvalid || isWarning || isValid;
-  const describedBy = hasStatus ? `${hintId} ${statusId}` : hintId;
+  const describedBy = hasStatus ? statusId : '';
 
   return (
     <div className={`flex flex-col gap-gutter-xs ${className}`}>
@@ -84,14 +82,9 @@ export function FormField({
           >
             {label}
           </label>
-          {requirement === 'required' && (
-            <span className="px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-xs">
-              {t.form.required}
-            </span>
-          )}
           {requirement === 'optional' && (
-            <span className="px-1.5 py-0.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant font-label text-xs">
-              {t.form.optional}
+            <span className="font-body text-label-md text-light-on-surface-variant">
+              ({t.form.optional.toLowerCase()})
             </span>
           )}
         </div>
@@ -100,10 +93,6 @@ export function FormField({
           <div className="flex items-center gap-gutter-xs">{headerRight}</div>
         )}
       </div>
-
-      <p id={hintId} className="font-body text-label-md text-light-on-surface-variant">
-        {hint}
-      </p>
 
       {children({
         id: inputId,

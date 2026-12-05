@@ -136,149 +136,118 @@ export function AdminPage() {
         </p>
       </div>
 
-      {/* Add Issuer Card */}
-      <section className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-lg">
-        <h2 className="font-title text-title-lg text-light-on-surface">
-          {t.admin.addIssuerHeading}
-        </h2>
-
-        <aside
-          aria-label={t.admin.guideTitle}
-          className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"
-        >
-          <h3 className="font-title text-title-md text-light-on-surface">
-            {t.admin.guideTitle}
-          </h3>
-          <ol className="list-decimal list-inside flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
-            {t.admin.guideSteps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </aside>
-
-        <form
-          onSubmit={(e) => void handleAddIssuer(e)}
-          noValidate
-          className="flex flex-col gap-gutter-lg"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start">
-            <FormField
-              label={t.admin.institutionNameLabel}
-              requirement="required"
-              hint={t.validation.institutionNameHint}
-              headerRight={
+      {/* Add Issuer Single Row (no surrounding card, no guide box) */}
+      <form
+        onSubmit={(e) => void handleAddIssuer(e)}
+        noValidate
+        className="flex flex-col gap-gutter-md"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+          <FormField
+            className="md:col-span-5"
+            label={t.admin.institutionNameLabel}
+            headerRight={
+              cleanedNameLen >= MAX_INSTITUTION_NAME_CHARS - 10 ? (
                 <span
                   data-testid="institution-name-counter"
                   dir="ltr"
-                  className={`font-mono text-mono-sm tabular-nums ${
-                    cleanedNameLen > MAX_INSTITUTION_NAME_CHARS
-                      ? 'text-revoked font-semibold'
-                      : 'text-light-on-surface-variant'
-                  }`}
+                  className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
                 >
                   {cleanedNameLen} / {MAX_INSTITUTION_NAME_CHARS}
                 </span>
-              }
-              error={visibleNameError}
-              validMessage={rawNameError === null ? t.form.validField : null}
-            >
-              {({ id, describedBy, invalid, warning, valid }) => (
-                <input
-                  id={id}
-                  aria-describedby={describedBy}
-                  aria-invalid={invalid}
-                  type="text"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  value={nameInput}
-                  placeholder={t.admin.institutionNamePlaceholder}
-                  onChange={(e) => {
-                    setNameInput(e.target.value);
-                    if (formError) setFormError(null);
-                  }}
-                  onBlur={() => setNameTouched(true)}
-                  className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
-                    { invalid, warning, valid }
-                  )}`}
-                />
-              )}
-            </FormField>
+              ) : undefined
+            }
+            error={visibleNameError}
+            validMessage={rawNameError === null ? t.form.validField : null}
+          >
+            {({ id, describedBy, invalid, warning, valid }) => (
+              <input
+                id={id}
+                aria-describedby={describedBy || undefined}
+                aria-invalid={invalid}
+                type="text"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                value={nameInput}
+                placeholder={t.admin.institutionNamePlaceholder}
+                onChange={(e) => {
+                  setNameInput(e.target.value);
+                  if (formError) setFormError(null);
+                }}
+                onBlur={() => setNameTouched(true)}
+                className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md border ${getFieldBorderClasses(
+                  { invalid, warning, valid }
+                )}`}
+              />
+            )}
+          </FormField>
 
-            <FormField
-              label={t.admin.walletAddressLabel}
-              requirement="required"
-              hint={t.validation.walletHint}
-              headerRight={
+          <FormField
+            className="md:col-span-5"
+            label={t.admin.walletAddressLabel}
+            headerRight={
+              cleanedAddress.length >= ADDRESS_CHARS - 10 ? (
                 <span
                   data-testid="wallet-address-counter"
                   dir="ltr"
-                  className={`font-mono text-mono-sm tabular-nums ${
-                    cleanedAddress.length > ADDRESS_CHARS
-                      ? 'text-revoked font-semibold'
-                      : 'text-light-on-surface-variant'
-                  }`}
+                  className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant"
                 >
                   {cleanedAddress.length} / {ADDRESS_CHARS}
                 </span>
-              }
-              error={visibleAddressError}
-              validMessage={rawAddressError === null ? t.form.validField : null}
-            >
-              {({ id, describedBy, invalid, warning, valid }) => (
-                <input
-                  id={id}
-                  aria-describedby={describedBy}
-                  aria-invalid={invalid}
-                  type="text"
-                  dir="ltr"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  value={addressInput}
-                  placeholder={t.admin.walletAddressPlaceholder}
-                  onChange={(e) => {
-                    setAddressInput(cleanAddressInput(e.target.value));
+              ) : undefined
+            }
+            error={visibleAddressError}
+            validMessage={rawAddressError === null ? t.form.validField : null}
+          >
+            {({ id, describedBy, invalid, warning, valid }) => (
+              <input
+                id={id}
+                aria-describedby={describedBy || undefined}
+                aria-invalid={invalid}
+                type="text"
+                dir="ltr"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                value={addressInput}
+                placeholder={t.admin.walletAddressPlaceholder}
+                onChange={(e) => {
+                  setAddressInput(cleanAddressInput(e.target.value));
+                  if (formError) setFormError(null);
+                }}
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  if (pasted) {
+                    e.preventDefault();
+                    setAddressInput(cleanAddressInput(pasted));
                     if (formError) setFormError(null);
-                  }}
-                  onPaste={(e) => {
-                    const pasted = e.clipboardData.getData('text');
-                    if (pasted) {
-                      e.preventDefault();
-                      setAddressInput(cleanAddressInput(pasted));
-                      if (formError) setFormError(null);
-                    }
-                  }}
-                  onBlur={() => setAddressTouched(true)}
-                  className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
-                    { invalid, warning, valid }
-                  )}`}
-                />
-              )}
-            </FormField>
-          </div>
-
-          {formError && <AlertBanner message={formError} />}
-
-          <div className="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
-            {!submitting && hasRequiredError && (
-              <p className="flex-1 min-w-[200px] font-body text-label-md text-light-on-surface-variant">
-                {t.admin.submitDisabledHint}
-              </p>
+                  }
+                }}
+                onBlur={() => setAddressTouched(true)}
+                className={`w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-md border tabular-nums ${getFieldBorderClasses(
+                  { invalid, warning, valid }
+                )}`}
+              />
             )}
+          </FormField>
+
+          <div className="md:col-span-2 md:pt-[24px]">
             <button
               type="submit"
               disabled={submitting || hasRequiredError}
-              className="min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              className="w-full min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
             >
               {submitting ? t.admin.approvingButton : t.admin.approveButton}
             </button>
           </div>
-        </form>
-      </section>
+        </div>
+
+        {formError && <AlertBanner message={formError} />}
+      </form>
 
       {/* Authorized Issuers Table */}
-      <section className="flex flex-col gap-gutter-md">
+      <section className="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
         <h2 className="font-headline text-headline-md text-light-on-surface">
           {t.admin.tableHeading}
         </h2>
@@ -386,7 +355,7 @@ export function AdminPage() {
           {t.admin.removeModal.description}
         </p>
         {removeTarget && (
-          <div className="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+          <div className="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
             <span className="font-body text-body-md font-semibold text-light-on-surface">
               {removeTarget.name}
             </span>

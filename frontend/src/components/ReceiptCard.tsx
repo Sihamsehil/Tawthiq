@@ -232,7 +232,7 @@ export function ReceiptCard({ receipt }: ReceiptCardProps) {
 
       <section
         aria-label={t.receipt.qrHeading}
-        className="print-preserve flex flex-col sm:flex-row items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low mb-gutter-lg"
+        className="print-preserve flex flex-col sm:flex-row items-center gap-gutter-md pt-gutter-lg border-t border-light-outline-variant mb-gutter-lg"
       >
         <QrCodeSvg
           value={verifyUrl}

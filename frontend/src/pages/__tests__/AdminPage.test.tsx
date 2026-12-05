@@ -47,7 +47,7 @@ describe('AdminPage (Phase 8)', () => {
     expect(document.querySelector('form')).toBeNull();
   });
 
-  it('shows How to add an issuer steps, validates on blur, cleans pasted addresses, and disables Approve while invalid', async () => {
+  it('renders single-row form without guide box, validates on blur, shows counter near limit, cleans pasted addresses, and disables Approve while invalid', async () => {
     const user = userEvent.setup();
     renderAdmin();
 
@@ -55,23 +55,26 @@ describe('AdminPage (Phase 8)', () => {
     const nameInput = screen.getByLabelText(/institution name/i);
     const addrInput = screen.getByLabelText(/wallet address/i);
 
-    // 3-step How to add an issuer box visible + Approve disabled initially with explanation
-    expect(screen.getByRole('heading', { name: /how to add an issuer/i })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /how to add an issuer/i })).not.toBeInTheDocument();
     expect(approveBtn).toBeDisabled();
-    expect(
-      screen.getByText(/enter a valid institution name \(2–80 characters\)/i)
-    ).toBeInTheDocument();
+    expect(nameInput).toHaveAttribute('placeholder', "Université d'Alger 1");
+    expect(addrInput).toHaveAttribute('placeholder', '0x…');
     // Never displays errors before blur or submit
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
-    // 1) Name too short -> no error while typing first time; shows on blur
+    // 1) Name too short -> no error while typing first time; counter hidden below 70; error shows on blur
     await user.type(nameInput, 'A');
-    expect(screen.getByTestId('institution-name-counter')).toHaveTextContent('1 / 80');
+    expect(screen.queryByTestId('institution-name-counter')).not.toBeInTheDocument();
     expect(screen.queryByText(/too short: enter at least 2 characters/i)).not.toBeInTheDocument();
     fireEvent.blur(nameInput);
     expect(screen.getByText('Too short: enter at least 2 characters.')).toBeInTheDocument();
     expect(nameInput).toHaveAttribute('aria-invalid', 'true');
-    expect(nameInput.getAttribute('aria-describedby')?.split(' ').length).toBe(2);
+    expect(nameInput.getAttribute('aria-describedby')?.split(' ').length).toBe(1);
+
+    // Within 10 chars of 80 -> muted counter appears
+    await user.clear(nameInput);
+    await user.type(nameInput, 'A'.repeat(72));
+    expect(screen.getByTestId('institution-name-counter')).toHaveTextContent('72 / 80');
 
     // Disallowed character then valid accented name
     await user.clear(nameInput);
@@ -84,7 +87,7 @@ describe('AdminPage (Phase 8)', () => {
 
     await user.clear(nameInput);
     await user.type(nameInput, "Université d'Oran 1");
-    expect(screen.getByTestId('institution-name-counter')).toHaveTextContent('19 / 80');
+    expect(screen.queryByTestId('institution-name-counter')).not.toBeInTheDocument();
     expect(screen.getByText('Looks good')).toBeInTheDocument();
 
     // 2) Address invalid hex char after 0x -> shows after blur

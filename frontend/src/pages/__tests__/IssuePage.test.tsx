@@ -65,12 +65,10 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
     const submitBtn = await screen.findByRole('button', { name: /confirm and sign/i });
     const titleInput = screen.getByLabelText(/short public title/i);
 
-    // Initially PDF and title are missing -> Confirm and sign disabled with Before you sign + explanation
+    // Initially PDF and title are missing -> Confirm and sign disabled; no instructional checklist/hints
     expect(submitBtn).toBeDisabled();
-    expect(screen.getByText('Before you sign')).toBeInTheDocument();
-    expect(
-      screen.getByText(/complete all required fields above \(pdf, public title, and expiry\) to sign/i)
-    ).toBeInTheDocument();
+    expect(screen.queryByText('Before you sign')).not.toBeInTheDocument();
+    expect(screen.queryByText('What becomes public')).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
     // Attach valid-tampered.pdf (auto-fills valid short title -> becomes enabled)
@@ -329,9 +327,6 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
     });
     expect(reasonInput).toHaveFocus();
     expect(revokeSubmit).toBeDisabled();
-    expect(
-      within(dialog).getByText('Enter 3 to 120 characters to enable revocation.')
-    ).toBeInTheDocument();
 
     // Too short reason shows inline error only after blur
     await user.type(reasonInput, 'ab');
@@ -376,9 +371,6 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
     expect(
       within(screen.getByRole('main')).queryByText(/local demo network \(simulated\)/i)
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByText('Use the same salt for every credential of the same student.')
-    ).toBeInTheDocument();
 
     // Institution table is limited to connected ALGER1 (has 00420 and 00184, NOT ESI's 00419)
     expect(await screen.findByText('Introduction to Cryptography')).toBeInTheDocument();
@@ -451,12 +443,11 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
     expect(await screen.findByText('Introduction to Cryptography')).toBeInTheDocument();
   });
 
-  it('provides Copy button & recovery hint for new salt, optional matricule validation without blocking submit, and Batch 50 hint', async () => {
+  it('provides Copy button for new salt, optional matricule validation without blocking submit, and Batch 50 hint', async () => {
     const user = userEvent.setup();
     renderIssuePage();
 
     await screen.findByRole('button', { name: /confirm and sign/i });
-    expect(screen.getByText('Keep it: it cannot be recovered.')).toBeInTheDocument();
 
     const writeTextSpy = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -500,12 +491,6 @@ describe('IssuePage & ReceiptCard (Phase 7)', () => {
 
     const batchToggle = await screen.findByRole('button', { name: /batch mode/i });
     await user.click(batchToggle);
-
-    expect(
-      screen.getByText(
-        'Batch mode sets no student reference (holder reference is zero for every item).'
-      )
-    ).toBeInTheDocument();
 
     // 51 files rejected
     const fiftyOne = Array.from({ length: 51 }, (_, i) =>

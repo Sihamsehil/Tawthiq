@@ -138,11 +138,11 @@ describe('VerifyPage (Phase 6)', () => {
     const lookupBtn = screen.getByRole('button', { name: /look up serial/i });
 
     expect(
-      screen.getByText(
+      screen.queryByText(
         'Example: CC-2026-00419. You can also type just the number, for example 419.'
       )
-    ).toBeInTheDocument();
-    expect(input).toHaveAttribute('placeholder', 'CC-YYYY-NNNNN or N');
+    ).not.toBeInTheDocument();
+    expect(input).toHaveAttribute('placeholder', 'CC-2026-00419');
     expect(lookupBtn).toBeDisabled();
 
     // Bad serial waits until blur to display error
@@ -150,7 +150,7 @@ describe('VerifyPage (Phase 6)', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     fireEvent.blur(input);
     expect(screen.getByRole('alert')).toHaveTextContent(
-      /enter a valid serial such as cc-yyyy-nnnnn/i
+      /invalid serial number \(example: cc-2026-00419 or 419\)/i
     );
     expect(lookupBtn).toBeDisabled();
 
@@ -350,7 +350,7 @@ describe('VerifyPage (Phase 6)', () => {
   it('renders optional QR verification controls and reports invalid QR image uploads', async () => {
     renderVerify();
 
-    expect(screen.getByText('Verify via QR code (optional)')).toBeInTheDocument();
+    expect(screen.getByText('Verify via QR code')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /upload qr image/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /scan with camera/i })).toBeInTheDocument();
 

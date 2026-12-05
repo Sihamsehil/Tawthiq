@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { useChain } from '../context/ChainContext';
 import { useI18n } from '../i18n';
 import { getErrorMessage } from '../lib/errors';
@@ -23,6 +23,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { account, isAdmin, isIssuer, isMock, role, connect } = useChain();
   const { t, lang, setLang } = useI18n();
   const { showToast } = useToast();
+  const location = useLocation();
   const [howItWorksOpen, setHowItWorksOpen] = useState(false);
 
   const WalletIcon = ICONS.account_balance_wallet;
@@ -63,6 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           };
 
   const RoleBadgeIcon = roleBadgeConfig.Icon;
+  const showRoleBadge = !(role === 'admin' && location.pathname === '/admin');
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
@@ -113,16 +115,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center justify-between md:justify-end gap-gutter-xs sm:gap-gutter-sm flex-nowrap min-w-0">
-            <span
-              data-testid="role-badge"
-              className={`inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-1 sm:py-gutter-xs rounded-sm border font-label text-xs sm:text-label-md whitespace-nowrap shrink-0 ${roleBadgeConfig.classes}`}
-            >
-              <RoleBadgeIcon
-                className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{roleBadgeConfig.label}</span>
-            </span>
+            {showRoleBadge && (
+              <span
+                data-testid="role-badge"
+                className={`inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-1 sm:py-gutter-xs rounded-sm border font-label text-xs sm:text-label-md whitespace-nowrap shrink-0 ${roleBadgeConfig.classes}`}
+              >
+                <RoleBadgeIcon
+                  className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{roleBadgeConfig.label}</span>
+              </span>
+            )}
 
             {account ? (
               <span

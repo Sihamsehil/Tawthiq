@@ -686,8 +686,6 @@ export function VerifyPage() {
           >
             <FormField
               label={t.verify.serialLabel}
-              requirement="required"
-              hint={t.validation.serialHint}
               error={visibleSerialError}
               validMessage={rawSerialError === null ? t.form.validField : null}
             >
@@ -695,7 +693,7 @@ export function VerifyPage() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
                   <input
                     id={id}
-                    aria-describedby={describedBy}
+                    aria-describedby={describedBy || undefined}
                     aria-invalid={invalid}
                     type="text"
                     dir="ltr"
@@ -727,23 +725,13 @@ export function VerifyPage() {
                 </div>
               )}
             </FormField>
-            {rawSerialError !== null && (
-              <p className="font-body text-label-md text-light-on-surface-variant">
-                {t.verify.disabledLookupHint}
-              </p>
-            )}
           </form>
 
-          <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+          <div className="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-sm">
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <div className="flex flex-col gap-0.5">
-                <div className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface">
-                  <QrIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
-                  <span>{t.verify.qr.heading}</span>
-                </div>
-                <p className="font-body text-label-md text-light-on-surface-variant">
-                  {t.verify.qr.hint}
-                </p>
+              <div className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface">
+                <QrIcon className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+                <span>{t.verify.qr.heading}</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-gutter-sm">

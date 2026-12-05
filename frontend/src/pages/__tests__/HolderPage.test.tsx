@@ -166,9 +166,6 @@ describe('HolderPage (Student access)', () => {
     const lookupBtn = screen.getByRole('button', { name: /look up/i });
 
     expect(lookupBtn).toBeDisabled();
-    expect(
-      screen.getByText(/enter both your matricule and 32-character salt/i)
-    ).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
     await user.type(matriculeInput, '12');

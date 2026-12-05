@@ -103,7 +103,7 @@ export function FileDropZone({
         onDrop={handleDrop}
         className={`w-full rounded-DEFAULT border-2 border-dashed text-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
           compact
-            ? 'p-gutter-lg bg-light-surface-container-low'
+            ? 'p-gutter-lg bg-light-surface-container-lowest'
             : 'p-gutter-xl bg-light-surface-container-lowest'
         } ${
           dragging

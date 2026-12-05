@@ -16,7 +16,7 @@ export const fr: Translations = {
       'Utilisez uniquement des lettres (y compris accentuées), chiffres, espaces, traits d’union, apostrophes et points.',
     walletHint:
       'Commence par 0x, puis 40 caractères (0-9 et a-f). Copiez-la depuis MetaMask.',
-    walletRequired: 'Saisissez l’adresse de portefeuille MetaMask de l’institution.',
+    walletRequired: 'Adresse de portefeuille requise.',
     walletMustStart0x: 'Doit commencer par 0x suivi de 40 caractères (0-9 et a-f).',
     walletInvalidHex: 'Seuls les caractères 0-9 et a-f sont autorisés après 0x.',
     walletTooShort: 'Trop court : {{count}} sur 42 caractères.',
@@ -27,15 +27,15 @@ export const fr: Translations = {
     expiryHint:
       'Format AAAA-MM-JJ. Doit être après aujourd’hui. Cochez Sans expiration s’il n’expire jamais.',
     expiryRequired:
-      'Choisissez une date d’expiration après aujourd’hui, ou cochez Sans expiration.',
-    expiryFormat: 'Saisissez une date valide au format AAAA-MM-JJ.',
+      'Date d’expiration requise sauf Sans expiration.',
+    expiryFormat: 'Date invalide au format AAAA-MM-JJ.',
     expiryNoExpirySet: 'Sans expiration sélectionnée',
     titleHint:
       'Nom public court affiché lors de la vérification. Aucune donnée personnelle. Max 64 octets (les lettres accentuées comptent pour 2).',
     titleByteWarning: 'Proche de la limite de 64 octets ({{bytes}} / 64 octets).',
     matriculeHint:
       'Identifiant étudiant. Jamais publié ; utilisé uniquement pour calculer une empreinte privée (4 à 20 lettres ou chiffres).',
-    matriculeRequired: 'Saisissez le matricule étudiant (4 à 20 lettres ou chiffres).',
+    matriculeRequired: 'Matricule requis (4 à 20 lettres ou chiffres).',
     matriculeTooShort: 'Trop court : saisissez au moins 4 lettres ou chiffres.',
     matriculeTooLong: 'Trop long : utilisez 20 lettres ou chiffres maximum.',
     matriculeInvalidChars:
@@ -43,13 +43,13 @@ export const fr: Translations = {
     newSaltHint: 'Conservez-le : il ne peut pas être récupéré.',
     existingSaltHint:
       '32 caractères (0-9 et a-f), figurant sur votre reçu. Espaces et majuscules sont nettoyés automatiquement.',
-    saltRequired: 'Saisissez le sel à 32 caractères figurant sur le reçu.',
+    saltRequired: 'Sel requis (32 caractères hexadécimaux).',
     saltInvalidChars: 'Seuls les caractères 0-9 et a-f sont autorisés.',
     saltTooShort: 'Trop court : {{count}} sur 32 caractères.',
     saltTooLong: 'Trop long : {{count}} sur 32 caractères.',
     serialHint:
       'Exemple : CC-2026-00419. Vous pouvez aussi saisir uniquement le numéro, par exemple 419.',
-    serialRequired: 'Saisissez un numéro de série tel que CC-2026-00419 ou 419.',
+    serialRequired: 'Numéro de série requis.',
     revokeReasonHint:
       'Expliquez le motif. Il est enregistré dans le journal public, n’y mettez aucune donnée personnelle.',
     revokeReasonTooShort: 'Trop court : saisissez au moins 3 caractères.',
@@ -184,27 +184,27 @@ export const fr: Translations = {
   pages: {
     verifyTitle: 'Vérifier un certificat en toute autonomie',
     verifySubtitle:
-      'Contrôlez l’empreinte d’un certificat PDF auprès du registre public sans contacter l’institution émettrice.',
+      'Vérifiez un certificat PDF ou un numéro de série sur le registre public.',
     issueTitle: 'Enregistrer un nouveau certificat',
     issueSubtitle:
-      'Émettez des certificats PDF à l’unité ou par lot et téléchargez un reçu officiel.',
+      'Enregistrez des certificats PDF sur la blockchain.',
     holderTitle: 'Consulter vos certificats',
     holderSubtitle:
-      'Importez votre fichier reçu (.json) ou saisissez votre matricule et votre sel manuellement pour consulter vos certificats sans portefeuille.',
+      'Consultez vos certificats avec un reçu JSON ou votre matricule et sel.',
     adminTitle: 'Gérer les émetteurs autorisés',
     adminSubtitle:
-      'Approuvez ou retirez les institutions autorisées à enregistrer des certificats.',
+      'Approuvez ou retirez les institutions émettrices autorisées.',
     activityTitle: 'Journal d’audit public',
     activitySubtitle:
-      'Historique chronologique des émissions et révocations sur le réseau local, sans aucune donnée personnelle.',
+      'Événements publics d’émission et de révocation sur le réseau local.',
   },
   verify: {
-    dividerOr: 'Ou saisir un numéro de série',
+    dividerOr: 'Ou numéro de série',
     serialLabel: 'Numéro de série du certificat',
-    serialPlaceholder: 'CC-AAAA-NNNNN ou N',
+    serialPlaceholder: 'CC-2026-00419',
     lookupButton: 'Rechercher par numéro',
     invalidSerialError:
-      'Saisissez un numéro de série valide tel que CC-AAAA-NNNNN (par exemple 419).',
+      'Numéro de série invalide (exemple : CC-2026-00419 ou 419).',
     checkingHeading: 'Calcul de l’empreinte et vérification…',
     checkingFileBody: 'Calcul de l’empreinte SHA-256 localement dans votre navigateur.',
     checkingSerialBody: 'Interrogation du registre public pour ce numéro de série.',
@@ -234,8 +234,8 @@ export const fr: Translations = {
     disabledLookupHint:
       'Saisissez un numéro de série valide ou des chiffres ci-dessus pour rechercher.',
     qr: {
-      heading: 'Vérifier par QR code (optionnel)',
-      hint: 'Importez l’image QR d’un reçu ou scannez-la avec votre caméra.',
+      heading: 'Vérifier par QR code',
+      hint: 'Importez une image QR ou scannez avec la caméra.',
       uploadImage: 'Importer une image QR',
       scanCamera: 'Scanner avec la caméra',
       stopCamera: 'Arrêter la caméra',
@@ -281,7 +281,7 @@ export const fr: Translations = {
     expiryDateLabel: 'Date d’expiration',
     noExpiry: 'Sans expiration',
     titleLabel: 'Titre public court',
-    titlePlaceholder: 'Titre public (64 octets max)',
+    titlePlaceholder: 'Introduction à la cryptographie',
     bytesLabel: 'octets',
     studentRefHeading: 'Référence étudiant',
     sameSaltHint: 'Utilisez le même sel pour chaque certificat d’un même étudiant.',
@@ -292,10 +292,10 @@ export const fr: Translations = {
     existingReceiptLoaded:
       'Reçu précédent importé — matricule et sel existant renseignés ci-dessous.',
     matriculeLabel: 'Matricule',
-    matriculePlaceholder: 'Lettres et chiffres (4–20)',
+    matriculePlaceholder: '202400123456',
     saltLabel: 'Sel généré',
     existingSaltLabel: 'Sel existant',
-    existingSaltPlaceholder: '32 caractères (0-9, a-f)',
+    existingSaltPlaceholder: 'a1b2c3d4e5f67890a1b2c3d4e5f67890',
     confirmAndSign: 'Confirmer et signer',
     whatBecomesPublicTitle: 'Ce qui devient public',
     whatBecomesPublicBody:
@@ -308,21 +308,21 @@ export const fr: Translations = {
     issuedSuccessToast: 'Certificat enregistré dans le registre public.',
     defaultFilenameTitle: 'Certificat',
     errors: {
-      noFile: 'Veuillez d’abord sélectionner un fichier PDF valide.',
-      emptyTitle: 'Veuillez saisir un titre public court.',
+      noFile: 'Fichier PDF requis.',
+      emptyTitle: 'Titre public requis.',
       titleTooLong: 'Le titre public ne doit pas dépasser 64 octets UTF-8.',
       expiryInPast: 'La date d’expiration doit être après aujourd’hui.',
       invalidExistingSalt:
-        'Saisissez le sel hexadécimal de 32 caractères issu du reçu précédent de l’étudiant.',
+        'Le sel doit contenir 32 caractères hexadécimaux.',
       matriculeRequiredWithSalt:
-        'Saisissez le matricule de l’étudiant avec le sel existant.',
+        'Le matricule est requis avec un sel existant.',
       batchEmpty: 'Ajoutez au moins un fichier PDF valide au lot.',
       batchLimit: 'Un lot ne peut pas dépasser 50 fichiers.',
       batchHasDuplicates:
         'Supprimez les PDF en double ou déjà enregistrés avant de signer le lot.',
       batchHasErrors:
         'Corrigez les titres invalides ou les erreurs du lot avant de signer.',
-      revokeReasonRequired: 'Veuillez indiquer un motif de révocation.',
+      revokeReasonRequired: 'Motif de révocation requis.',
     },
     batch: {
       hint: 'Jusqu’à 50 fichiers PDF, 10 Mo chacun.',
@@ -360,8 +360,8 @@ export const fr: Translations = {
       description:
         'Cette action marque définitivement le certificat comme révoqué dans le registre public.',
       reasonLabel: 'Motif de révocation',
-      reasonPlaceholder: 'Motif bref sans donnée personnelle (3–120 car.)',
-      reasonDisabledHint: 'Saisissez entre 3 et 120 caractères pour confirmer.',
+      reasonPlaceholder: 'Erreur de saisie sur le certificat',
+      reasonDisabledHint: '3 à 120 caractères requis.',
       confirmButton: 'Révoquer le certificat',
       successToast: 'Certificat révoqué dans le registre.',
     },
@@ -382,15 +382,15 @@ export const fr: Translations = {
       'Aucun fichier n’est envoyé en ligne. Votre reçu est lu localement sur votre appareil.',
     receiptLoadedNotice: 'Reçu lu localement — certificats correspondants affichés ci-dessous.',
     dividerOr: 'Ou',
-    manualHeading: 'Saisir manuellement',
+    manualHeading: 'Recherche manuelle',
     matriculeLabel: 'Référence étudiant (Matricule)',
-    matriculePlaceholder: 'Lettres et chiffres (4–20)',
+    matriculePlaceholder: '202400123456',
     saltLabel: 'Sel',
-    saltPlaceholder: '32 caractères (0-9, a-f)',
+    saltPlaceholder: 'a1b2c3d4e5f67890a1b2c3d4e5f67890',
     lookupButton: 'Rechercher',
     disabledLookupHint:
-      'Saisissez votre matricule et votre sel à 32 caractères ci-dessus pour rechercher.',
-    missingFieldsError: 'Saisissez votre matricule ainsi que le sel figurant sur votre reçu.',
+      'Matricule et sel à 32 caractères requis.',
+    missingFieldsError: 'Le matricule et le sel sont tous deux requis.',
     recordedCount: 'Certificats enregistrés ({{count}})',
     viewReceipt: 'Voir le reçu',
     emptyTitle: 'Aucun certificat correspondant trouvé',
@@ -403,18 +403,18 @@ export const fr: Translations = {
   admin: {
     addIssuerHeading: 'Ajouter un émetteur',
     institutionNameLabel: 'Nom de l’institution',
-    institutionNamePlaceholder: 'Nom officiel (2–80 caractères)',
+    institutionNamePlaceholder: "Université d'Alger 1",
     walletAddressLabel: 'Adresse du portefeuille (MetaMask)',
-    walletAddressPlaceholder: '0x + 40 caractères hexadécimaux',
+    walletAddressPlaceholder: '0x…',
     approveButton: 'Approuver',
     approvingButton: 'Approbation…',
     submitDisabledHint:
-      'Saisissez un nom d’institution valide (2–80 caractères) et une adresse à 42 caractères.',
+      'Nom d’institution et adresse de portefeuille valides requis.',
     guideTitle: 'Comment ajouter un émetteur',
     guideSteps: [
-      'Demandez à l’institution son adresse publique MetaMask (commençant par 0x).',
-      'Saisissez son nom officiel tel qu’il figurera sur les certificats.',
-      'Cliquez sur Approuver et confirmez la signature dans MetaMask.',
+      'L’institution fournit son adresse MetaMask (0x…).',
+      'Le nom officiel apparaît sur les certificats.',
+      'MetaMask confirme la signature.',
     ],
     tableHeading: 'Émetteurs autorisés',
     colInstitution: 'Institution',
@@ -426,8 +426,8 @@ export const fr: Translations = {
     emptyTitle: 'Aucun émetteur autorisé',
     emptyBody: 'Approuvez une institution ci-dessus pour l’autoriser à enregistrer des certificats.',
     errors: {
-      nameRequired: 'Veuillez saisir le nom de l’institution.',
-      invalidAddress: 'Saisissez une adresse de portefeuille Ethereum valide et non nulle (0x...).',
+      nameRequired: 'Nom de l’institution requis.',
+      invalidAddress: 'Adresse Ethereum non nulle invalide.',
       duplicateIssuer: 'Cette adresse de portefeuille est déjà un émetteur autorisé.',
     },
     addSuccessToast: 'Émetteur autorisé ajouté au registre.',
