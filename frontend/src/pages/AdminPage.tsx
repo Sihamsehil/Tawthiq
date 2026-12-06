@@ -3,7 +3,6 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { AlertBanner } from '../components/AlertBanner';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { CopyableHash } from '../components/CopyableHash';
-import { EmptyState } from '../components/EmptyState';
 import { FormField, getFieldBorderClasses } from '../components/FormField';
 import { PageContainer } from '../components/PageContainer';
 import { Skeleton } from '../components/Skeleton';
@@ -236,7 +235,7 @@ export function AdminPage() {
             <button
               type="submit"
               disabled={submitting || hasRequiredError}
-              className="w-full min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              className="w-full min-h-[44px] px-gutter-xl py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:bg-light-surface-container disabled:text-light-on-surface-variant disabled:border disabled:border-light-outline-variant disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
             >
               {submitting ? t.admin.approvingButton : t.admin.approveButton}
             </button>
@@ -269,11 +268,9 @@ export function AdminPage() {
         )}
 
         {!loading && !loadError && issuers.length === 0 && (
-          <EmptyState
-            icon={ICONS.admin_panel_settings}
-            title={t.admin.emptyTitle}
-            description={t.admin.emptyBody}
-          />
+          <p className="font-body text-body-md text-light-on-surface-variant py-gutter-md">
+            {t.admin.emptyTitle}
+          </p>
         )}
 
         {!loading && !loadError && issuers.length > 0 && (

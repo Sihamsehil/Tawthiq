@@ -3,7 +3,6 @@
 
 Blockchain-based academic credential verification. An issuer (university, competition organizer, company) registers the **SHA-256 hash** of a credential PDF on a local Ethereum network, and anyone can later verify the file by themselves, without contacting the issuer.
 
-> Course project, Project 8: Blockchain-based Credential Verification.
 > Local network only. No tokens, no payments, no real-money value.
 
 ---
@@ -91,20 +90,3 @@ npm run coverage
 - **Deployment file:** `deployments/localhost.json` as `{ "chainId": 31337, "registry": "0x..." }`
 - **ABI:** committed in `frontend/src/abi/`, and only Person A edits it
 - **Serial number:** a human-friendly alias for a credential, used for lookup by number
-
-## Git workflow
-
-- Branches: `chain` (Person A), `frontend` (Person B)
-- `git pull` before starting work, merge by pull request at each checkpoint
-- Never commit `.env`, `node_modules/`, `artifacts/`, `cache/`, or `frontend/dist/`
-
-## Known limitations
-
-- Any change to the PDF, including re-saving it in another program, changes the hash and fails verification
-- Serial-only lookup proves a record exists, not that a document is genuine
-- The chain proves that an issuer address registered a hash, not that the content is correct
-- Local network only, so there is no real decentralization in this prototype
-
-## Documentation
-
-See the `docs/` folder for the project proposal, the report, and the demo slides.

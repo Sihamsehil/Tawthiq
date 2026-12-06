@@ -562,7 +562,7 @@ export const en: Translations = {
     holderSubtitle:
       'View your credentials using a receipt JSON or matricule and salt.',
     adminTitle: 'Manage Authorized Issuers',
-    adminSubtitle: 'Approve or remove authorized issuing institutions.',
+    adminSubtitle: 'Authorized issuing institutions.',
     activityTitle: 'Public Audit Trail',
     activitySubtitle:
       'Public issuance and revocation events on the local network.',
@@ -761,9 +761,9 @@ export const en: Translations = {
   },
   admin: {
     addIssuerHeading: 'Add issuer',
-    institutionNameLabel: 'Institution name',
+    institutionNameLabel: 'Institution',
     institutionNamePlaceholder: "Université d'Alger 1",
-    walletAddressLabel: 'Wallet address (MetaMask)',
+    walletAddressLabel: 'Wallet address',
     walletAddressPlaceholder: '0x…',
     approveButton: 'Approve',
     approvingButton: 'Approving…',
@@ -781,18 +781,18 @@ export const en: Translations = {
     colAction: 'Action',
     copyAddress: 'Copy address',
     removeButton: 'Remove',
-    emptyTitle: 'No authorized issuers',
-    emptyBody: 'Approve an institution above to let it register credentials.',
+    emptyTitle: 'No institutions yet.',
+    emptyBody: 'Approve an institution above.',
     errors: {
       nameRequired: 'Institution name is required.',
-      invalidAddress: 'Wallet address must be a valid non-zero Ethereum address.',
+      invalidAddress: 'Not a valid address.',
       duplicateIssuer: 'This wallet address is already an authorized issuer.',
     },
     addSuccessToast: 'Authorized issuer added to the registry.',
     removeModal: {
       title: 'Remove authorized issuer',
       description:
-        "This revokes the institution's permission to issue or revoke credentials. Previously issued certificates remain verifiable.",
+        'Revokes issuing access; existing credentials remain verifiable.',
       confirmButton: 'Remove issuer',
       successToast: 'Issuer permission removed.',
     },

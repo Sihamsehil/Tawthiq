@@ -52,7 +52,7 @@ describe('AdminPage (Phase 8)', () => {
     renderAdmin();
 
     const approveBtn = await screen.findByRole('button', { name: /^approve$/i });
-    const nameInput = screen.getByLabelText(/institution name/i);
+    const nameInput = screen.getByLabelText(/^institution$/i);
     const addrInput = screen.getByLabelText(/wallet address/i);
 
     expect(screen.queryByRole('heading', { name: /how to add an issuer/i })).not.toBeInTheDocument();
@@ -142,7 +142,7 @@ describe('AdminPage (Phase 8)', () => {
 
     // Add Oran 1
     const oranAddress = '0x4444444444444444444444444444444444444444';
-    await user.type(screen.getByLabelText(/institution name/i), "Université d'Oran 1");
+    await user.type(screen.getByLabelText(/^institution$/i), "Université d'Oran 1");
     await user.type(screen.getByLabelText(/wallet address/i), oranAddress);
     await user.click(screen.getByRole('button', { name: /^approve$/i }));
 
@@ -173,7 +173,7 @@ describe('AdminPage (Phase 8)', () => {
     renderAdmin({ registry });
     await screen.findByText('USTHB — Bab Ezzouar');
 
-    await user.type(screen.getByLabelText(/institution name/i), 'New Uni');
+    await user.type(screen.getByLabelText(/^institution$/i), 'New Uni');
     await user.type(
       screen.getByLabelText(/wallet address/i),
       '0x6666666666666666666666666666666666666666'

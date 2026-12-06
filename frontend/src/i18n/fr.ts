@@ -193,7 +193,7 @@ export const fr: Translations = {
       'Consultez vos certificats avec un reçu JSON ou votre matricule et sel.',
     adminTitle: 'Gérer les émetteurs autorisés',
     adminSubtitle:
-      'Approuvez ou retirez les institutions émettrices autorisées.',
+      'Institutions émettrices autorisées.',
     activityTitle: 'Journal d’audit public',
     activitySubtitle:
       'Événements publics d’émission et de révocation sur le réseau local.',
@@ -402,9 +402,9 @@ export const fr: Translations = {
   },
   admin: {
     addIssuerHeading: 'Ajouter un émetteur',
-    institutionNameLabel: 'Nom de l’institution',
+    institutionNameLabel: 'Institution',
     institutionNamePlaceholder: "Université d'Alger 1",
-    walletAddressLabel: 'Adresse du portefeuille (MetaMask)',
+    walletAddressLabel: 'Adresse du portefeuille',
     walletAddressPlaceholder: '0x…',
     approveButton: 'Approuver',
     approvingButton: 'Approbation…',
@@ -423,18 +423,18 @@ export const fr: Translations = {
     colAction: 'Action',
     copyAddress: 'Copier l’adresse',
     removeButton: 'Retirer',
-    emptyTitle: 'Aucun émetteur autorisé',
-    emptyBody: 'Approuvez une institution ci-dessus pour l’autoriser à enregistrer des certificats.',
+    emptyTitle: 'Aucune institution enregistrée.',
+    emptyBody: 'Approuvez une institution ci-dessus.',
     errors: {
       nameRequired: 'Nom de l’institution requis.',
-      invalidAddress: 'Adresse Ethereum non nulle invalide.',
+      invalidAddress: 'Adresse invalide.',
       duplicateIssuer: 'Cette adresse de portefeuille est déjà un émetteur autorisé.',
     },
     addSuccessToast: 'Émetteur autorisé ajouté au registre.',
     removeModal: {
       title: 'Retirer l’émetteur autorisé',
       description:
-        'Cette action retire à l’institution l’autorisation d’émettre ou de révoquer des certificats. Les certificats déjà émis restent vérifiables.',
+        'Retire le droit d’émission ; les certificats existants restent vérifiables.',
       confirmButton: 'Retirer l’émetteur',
       successToast: 'Autorisation de l’émetteur retirée.',
     },
