@@ -82,11 +82,3 @@ npm run coverage
 
 ---
 
-## Interface agreement (do not change without telling the team)
-
-- **Hash format:** `0x` + 64 lowercase hex characters, SHA-256 of the exact file bytes (`ethers.sha256`)
-- **Status codes:** `0` NotFound, `1` Valid, `2` Revoked, `3` Expired
-- **Credential types:** `0` course, `1` award, `2` internship, `3` project
-- **Deployment file:** `deployments/localhost.json` as `{ "chainId": 31337, "registry": "0x..." }`
-- **ABI:** committed in `frontend/src/abi/`, and only Person A edits it
-- **Serial number:** a human-friendly alias for a credential, used for lookup by number
